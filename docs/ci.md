@@ -724,14 +724,17 @@ strategy:
 <a id="12--dependency-updates"></a>
 ## 12 / Dependency updates
 
-The scheduled dependency workflow updates packages, runs install and test commands, then opens a pull request.
+Every Monday at 09:00 UTC, the workflow looks for pnpm updates. It uploads the changed manifest and lockfile after `pnpm audit`, the frozen install, the build, and the tests pass.
+
+Set `DEPENDENCY_UPDATES_TOKEN` in GitHub Actions secrets to enable publication from the default branch. Use a fine-grained token scoped to this repository with read and write access to Contents and Pull requests, plus read access to Actions, Checks, and Commit statuses. The publish job opens the dependency PR, waits for its CI, CodeQL, Docker, Frontend QA, and Vercel checks, then squash-merges the checked commit. A failed check, changed commit, advanced base, or timeout leaves the PR open. Without the secret, validated updates are available as a workflow artifact.
 
 ```mermaid
 flowchart LR
     A[schedule] --> B[update]
     B --> C[tests]
     C --> D[pull request]
-    D --> E[visible result]
+    D --> E[PR checks]
+    E --> F[merge]
 ```
 
 ### How it works

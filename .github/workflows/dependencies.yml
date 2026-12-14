@@ -8,12 +8,14 @@ on:
 
 concurrency:
   group: dependency-updates
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   update-dependencies:
     name: Update Dependencies
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.changes.outputs.changed }}
     permissions:
       contents: read
     steps:
@@ -36,13 +38,39 @@ jobs:
           pnpm update
           pnpm audit
 
+      - name: Detect dependency changes
+        id: changes
+        run: |
+          if ! git diff --quiet HEAD -- package.json pnpm-lock.yaml; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Run tests
+        if: steps.changes.outputs.changed == 'true'
         run: |
           pnpm install --frozen-lockfile
           pnpm exec playwright install --with-deps chromium chromium-headless-shell firefox
           pnpm run build
           pnpm test
 
+      - name: Upload validated dependency files
+        if: steps.changes.outputs.changed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: validated-pnpm-dependencies
+          path: |
+            package.json
+            pnpm-lock.yaml
+
+  publish:
+    name: Publish validated dependency update
+    needs: update-dependencies
+    if: needs.update-dependencies.outputs.changed == 'true' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
       - name: Check for a dependency PR credential
         id: dependency-pr
         env:
@@ -52,38 +80,68 @@ jobs:
             echo 'configured=true' >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Upload validated dependency files
-        if: steps.dependency-pr.outputs.configured != 'true'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+          if [ -z "$DEPENDENCY_UPDATES_TOKEN" ]; then
+            echo '::warning::Configure DEPENDENCY_UPDATES_TOKEN to publish these validated dependency updates.'
+          fi
+
+      - name: Checkout tested base
+        if: steps.dependency-pr.outputs.configured == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Restore validated dependency files
+        if: steps.dependency-pr.outputs.configured == 'true'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: validated-pnpm-dependencies
-          path: |
-            package.json
-            pnpm-lock.yaml
+          path: ${{ runner.temp }}/validated-pnpm-dependencies
+
+      - name: Prepare dependency-only change
+        if: steps.dependency-pr.outputs.configured == 'true'
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {join} from 'node:path';
+
+          const before = JSON.parse(readFileSync('package.json', 'utf8'));
+          const after = JSON.parse(readFileSync(join(process.env.RUNNER_TEMP, 'validated-pnpm-dependencies', 'package.json'), 'utf8'));
+          for (const section of ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies']) {
+            assert.deepEqual(Object.keys(after[section] ?? {}).sort(), Object.keys(before[section] ?? {}).sort());
+            delete before[section];
+            delete after[section];
+          }
+          assert.deepEqual(after, before, 'Only dependency versions may change');
+          JS
+          install -m 644 "$RUNNER_TEMP/validated-pnpm-dependencies/package.json" package.json
+          install -m 644 "$RUNNER_TEMP/validated-pnpm-dependencies/pnpm-lock.yaml" pnpm-lock.yaml
 
       - name: Create Pull Request
+        id: create-pr
         if: steps.dependency-pr.outputs.configured == 'true'
         uses: peter-evans/create-pull-request@c5a7806660adbe173f04e3e038b0ccdcd758773c # v6
         with:
           token: ${{ secrets.DEPENDENCY_UPDATES_TOKEN }}
+          base: ${{ github.event.repository.default_branch }}
+          add-paths: |
+            package.json
+            pnpm-lock.yaml
           commit-message: 'chore: update dependencies'
-          title: '🔄 Automated Dependency Updates'
+          title: 'Automated dependency updates'
           body: |
-            ## Automated Dependency Updates
-            
-            This PR contains automated dependency updates.
-            
-            ### Changes
-            - Updated pnpm packages to latest compatible versions
-            - Applied security fixes
-            
-            ### Testing
-            - ✅ All tests passed
-            - ✅ Build successful
-            
-            Please review the changes before merging.
+            The frozen install, build, tests and full pnpm audit passed.
+            This PR merges after its own CI and Vercel checks pass.
           branch: automated-dependency-updates
           delete-branch: true
           labels: |
             dependencies
             automated
+
+      - name: Merge after pull request checks pass
+        if: steps.create-pr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ secrets.DEPENDENCY_UPDATES_TOKEN }}
+          PR_NUMBER: ${{ steps.create-pr.outputs.pull-request-number }}
+          PR_HEAD_SHA: ${{ steps.create-pr.outputs.pull-request-head-sha }}
+        run: bash scripts/ci/merge-dependency-update.sh
