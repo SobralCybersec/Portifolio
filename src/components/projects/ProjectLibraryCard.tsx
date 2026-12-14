@@ -2,7 +2,7 @@
 
 import { useTheme } from 'next-themes';
 import { useTranslations } from 'next-intl';
-import { ExternalLink, FileText, GitFork, Github, Star } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ExternalLink, FileText, GitFork, Github, Star } from 'lucide-react';
 import { useReducedMotion } from 'framer-motion';
 import type { CSSProperties } from 'react';
 import { useHydrated } from '@/hooks/browser/useHydrated';
@@ -96,7 +96,7 @@ export default function ProjectLibraryCard({
             <p className="magnetic-library-card__kicker">VOLUME {String(index + 1).padStart(2, '0')}</p>
             <h3 id={`library-project-title-${repo.id}`}>{repo.name}</h3>
           </div>
-          <span className="magnetic-library-card__mark" aria-hidden="true">↗</span>
+          <span className="magnetic-library-card__mark" aria-hidden="true"><ArrowUpRight size={17} /></span>
         </div>
 
         <ProjectCardPreview
@@ -152,7 +152,7 @@ export default function ProjectLibraryCard({
 
         <div className="magnetic-library-card__footer">
           <span>CATALOGUE / {String(index + 1).padStart(2, '0')}</span>
-          <span>READ →</span>
+          <span className="inline-flex items-center gap-1">READ <ArrowRight size={8} aria-hidden="true" /></span>
         </div>
       </div>
     </article>

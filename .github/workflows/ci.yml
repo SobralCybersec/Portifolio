@@ -175,6 +175,7 @@ jobs:
         run: pnpm run build
         env:
           NODE_ENV: production
+          NEXT_PUBLIC_SITE_URL: http://localhost:3000
 
       - name: Run Lighthouse CI
         run: pnpm exec lhci autorun

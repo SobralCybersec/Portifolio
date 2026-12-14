@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { usePathname, Link } from '@/i18n/config/routing';
+import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
 
@@ -79,14 +80,14 @@ export default function ChapterIndex() {
                 <a href={chapter.href} {...linkProps}>
                   <span className="chapter-index__number">{String(index + 1).padStart(2, '0')}</span>
                   <span className="chapter-index__label">{chapter.label}</span>
-                  <span className="chapter-index__arrow" aria-hidden="true">↗</span>
+                  <ArrowUpRight className="chapter-index__arrow" size={13} aria-hidden="true" />
                   <span className="chapter-index__preview" aria-hidden="true">{chapter.detail}</span>
                 </a>
               ) : (
                 <Link href={chapter.href} {...linkProps}>
                   <span className="chapter-index__number">{String(index + 1).padStart(2, '0')}</span>
                   <span className="chapter-index__label">{chapter.label}</span>
-                  <span className="chapter-index__arrow" aria-hidden="true">↗</span>
+                  <ArrowUpRight className="chapter-index__arrow" size={13} aria-hidden="true" />
                   <span className="chapter-index__preview" aria-hidden="true">{chapter.detail}</span>
                 </Link>
               )}

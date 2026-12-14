@@ -38,17 +38,20 @@ export function Typewriter({
   }, [isClient, shouldReduceMotion, count, text.length, duration, delay]);
 
   if (!isClient || shouldReduceMotion) {
-    return <span className={className}>{text}</span>;
+    return <span className={className} data-typewriter-output>{text}</span>;
   }
 
   return (
-    <span className={className} suppressHydrationWarning>
-      <motion.span>{displayText}</motion.span>
-      {cursor && <motion.span
-        animate={{ opacity: [1, 0] }}
-        transition={{ duration: 0.8, repeat: Infinity, repeatType: 'reverse' }}
-        className="inline-block w-[2px] h-[1em] bg-current ml-1"
-      />}
+    <span className={`relative block ${className}`}>
+      <span className="opacity-0">{text}</span>
+      <span className="absolute inset-0" aria-hidden="true">
+        <motion.span data-typewriter-output>{displayText}</motion.span>
+        {cursor && <motion.span
+          animate={{ opacity: [1, 0] }}
+          transition={{ duration: 0.8, repeat: Infinity, repeatType: 'reverse' }}
+          className="inline-block w-[2px] h-[1em] bg-current ml-1"
+        />}
+      </span>
     </span>
   );
 }
