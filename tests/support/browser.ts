@@ -1,4 +1,5 @@
 import { expect, type Page } from '@playwright/test';
+import en from '../../src/i18n/messages/en.json';
 
 export const fixtureRepos = [
   {
@@ -244,13 +245,8 @@ export async function gotoReady(
   await expect(main).toBeVisible();
 
   if (path === '/en') {
-    await expect(page.locator('.hero-eyebrow')).toContainText(
-      'Full-Stack Developer',
-    );
-
-    await expect(page.locator('.hero-description')).toContainText(
-      'production.',
-    );
+    await expect(page.locator('.hero-eyebrow')).toHaveText(en.hero.title);
+    await expect(page.locator('.hero-description')).toHaveText(en.hero.description);
   }
 
   await page.evaluate(async () => {

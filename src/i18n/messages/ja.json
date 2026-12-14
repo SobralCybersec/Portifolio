@@ -15,28 +15,26 @@
   },
   "hero": {
     "location": "ブラジル",
-    "availability": "インターンシップ募集中",
-    "title": "フルスタック開発者・サイバーセキュリティアナリスト",
+    "title": "フルスタック開発・データ分析",
     "greeting": "",
-    "description": "フルスタック開発者・サイバーセキュリティアナリスト。2年以上にわたり、100万以上のダウンロード実績を持つJavaシステムを開発しています。UNESAでコンピュータサイエンス、FIAPでサイバーセキュリティを学び、ソフトウェアアーキテクチャ、性能、セキュリティ、API統合に取り組んでいます。",
+    "description": "SH Formas e AndaimesのERP「SICLO」で、C#、SQL Server、Power BIを使って機能開発に取り組んでいます。2023年からJavaでMinecraftのModも開発・保守しています。",
     "highlights": {
-      "fullstack": "Java & Spring Boot",
-      "architecture": "Clean Code & REST API",
-      "tdd": "AWS & Redis",
-      "opensource": "100万+ダウンロード"
+      "enterprise": "C# & .NET",
+      "java": "Java & Spring Boot",
+      "data": "SQL Server & Power BI",
+      "web": "React & TypeScript"
     },
     "cta": {
       "viewProjects": "プロジェクトを見る",
-      "readBlog": "ブログ",
+      "viewExperience": "職務経験を見る",
       "downloadCV": "履歴書をダウンロード"
     },
-    "openToOpportunities": "Online",
     "stats": {
-      "projects": "プロジェクト",
-      "experience": "経験",
-      "commits": "コミット"
+      "downloads": "自身のModのダウンロード数",
+      "reports": "更新したPower BIレポート",
+      "since": "Java開発を始めた年"
     },
-    "ticker": "JAVA • SPRING BOOT • REST API • AWS • REDIS • DOCKER • CI/CD • オープンソース",
+    "ticker": "C# • ASP.NET MVC • SQL SERVER • POWER BI • JAVA • SPRING BOOT • RUST • TYPESCRIPT",
     "scrollCapabilities": "スクロールに反応する機能"
   },
   "skills": {
@@ -232,42 +230,66 @@
     "title": "私について",
     "eyebrow": "について",
     "background": "背景",
-    "backgroundText1": "フルスタック開発者・サイバーセキュリティアナリストとして、2年以上にわたり100万以上のダウンロード実績を持つJavaシステムを開発しています。UNESAでコンピュータサイエンス、Centro Universitário FIAPでサイバーセキュリティを学んでいます。",
-    "backgroundText2": "ソフトウェアアーキテクチャ、性能、セキュリティ、API統合に取り組んでいます。Java、Spring Boot、Redis、SQL、AWSを使い、Clean Codeと拡張しやすい構成でREST APIを開発します。",
+    "backgroundText1": "業務アプリケーションの開発、データ分析、個人のソフトウェア開発に取り組んでいます。Estácio（UNESA）でコンピュータサイエンス、FIAPでサイバーセキュリティを学んでいます。",
+    "backgroundText2": "2023年12月にJavaでMinecraftのModを開発・保守し始めました。現在はERP「SICLO」のフルスタック開発とデータ分析にも携わっています。",
     "expertise": "スキル",
     "security": "言語 & バックエンド",
     "development": "フロントエンド",
-    "backend": "データベース & キャッシュ",
-    "cybersecurity": "サイバーセキュリティ",
+    "backend": "データ・BI",
+    "cybersecurity": "セキュリティ研究",
     "securityTools": "セキュリティツール",
     "devtools": "DevOps & Cloud",
     "aiTools": "AI & LLM",
-    "execution": "実行",
-    "philosophy": "経験",
-    "philosophyText1": "Javaを中心とするソフトウェア開発者（2023年から）。100万以上のダウンロード実績がある大規模Javaアプリケーションを開発・保守しています。開発サイクル全体で実装、テスト、デバッグ、バグ修正を担当します。",
-    "philosophyText2": "Bungo Stray ERP · バックエンドを中心としたフルスタック開発者（2026年）。Java 17とSpring BootでマルチテナントERPシステムを開発。Spring SecurityによるJWT認証、RBAC、BCryptとArgon2idによるパスワードハッシュ、Cassandra永続化、Redisキャッシュを実装しました。",
-  "profileSignal": "プロフィール",
-  "stackStatus": "スタック状態 / {count, plural, =0 {同期中} other {# リポジトリ}}",
-  "skillProjectsLabel": "スキル別プロジェクト",
-  "skillProjectsTitle": "{skill}を使うプロジェクト",
-  "skillProjectsCount": "{count, plural, =0 {一致なし} other {#件のプロジェクト}}",
-  "skillProjectsLoading": "一致するプロジェクトを読み込み中…",
-  "skillProjectsEmpty": "このスキルに一致するインデックス済みプロジェクトはまだありません。",
-  "story": {
+    "execution": "開発手法",
+    "philosophy": "ソフトウェア開発",
+    "philosophyText1": "画面からデータベースまで問題の原因を調べます。業務ルールをテストケースで検証し、模擬ベンチマークで応答時間とデータ量を計測します。",
+    "profileSignal": "プロフィール",
+    "stackStatus": "スタック状態 / {count, plural, =0 {同期中} other {# リポジトリ}}",
+    "skillProjectsLabel": "スキル別プロジェクト",
+    "skillProjectsTitle": "{skill}を使うプロジェクト",
+    "skillProjectsCount": "{count, plural, =0 {一致なし} other {#件のプロジェクト}}",
+    "skillProjectsLoading": "一致するプロジェクトを読み込み中…",
+    "skillProjectsEmpty": "このスキルに一致するインデックス済みプロジェクトはまだありません。",
+    "story": {
       "backgroundLabel": "01 / 背景",
-      "backgroundSignal": "2年以上 / 100万以上のダウンロード",
+      "backgroundSignal": "ソフトウェア開発・データ・サイバーセキュリティ",
       "backgroundDetail": "ソフトウェアアーキテクチャ / パフォーマンス / API統合",
-    "expertiseLabel": "02 / 注力分野",
-      "expertiseBody": "安全なシステム、インターフェース、データ、クラウド基盤、AI支援ワークフローを扱っています。",
-      "expertiseSignal": "7領域 / 1システム",
+      "expertiseLabel": "02 / 注力分野",
+      "expertiseBody": "C#とSQL Serverで業務ルールを実装し、Power BIとDAXで業務指標を作成しています。個人プロジェクトではJava、Rust、TypeScriptを使っています。",
+      "expertiseSignal": "C# / Java / SQL / Power BI",
       "expertiseDetail": "言語 / フロントエンド / データ / セキュリティ / クラウド / AI",
       "experienceLabel": "03 / 経験",
       "experienceSignal": "構築 / テスト / 強化",
-      "experienceDetail": "本番Java / マルチテナントERP / 認証 / キャッシュ",
+      "experienceDetail": "業務ルール / テスト / パフォーマンス",
       "sectionLabel": "フィールドノート / 01",
       "prompt": "スクロールしてシステムを追跡",
       "traceLabel": "スクロール / 追跡 / 構築",
       "moduleLabel": "/ モジュール"
+    },
+    "career": {
+      "title": "職務経験",
+      "sh": {
+        "title": "フルスタック開発・データ分析インターン",
+        "period": "2026年9月〜現在",
+        "erp": "C#、ASP.NET MVC 5、Entity Framework 6、DevExpress、ReactでERP「SICLO」の機能を開発・保守しています。.NET 9のAPIにも携わりました。",
+        "checks": "配送依頼に機材数の検証を追加し、不完全な住所に関するテストケースを3件から5件に増やしました。",
+        "data": "SQL Serverで最大8つの条件付きフィルターを持つ物流レポートを作成し、DAXで3件のPower BIレポートを更新しました。データ照合にはPythonとPandasを使用しました。"
+      },
+      "java": {
+        "title": "個人のJava開発者",
+        "period": "2023年12月〜現在",
+        "reach": "JavaでMinecraftのModを開発・保守しています。CurseForgeとModrinthで公開した自身のプロジェクトは累計120万ダウンロードを超えました。",
+        "engineering": "Forge API、Mixin、Gradleを使い、クライアントとサーバーの同期、バージョン互換性、ユーザー報告に基づく修正に取り組んでいます。",
+        "collaboration": "CurseForgeで公開されている他者のプロジェクト「Jujutsu Kaisen GT」にも参加しました。"
+      }
+    },
+    "selectedProjects": {
+      "title": "主なプロジェクト",
+      "viewCode": "コードを見る",
+      "viewAll": "全プロジェクトを見る",
+      "hireMeOps": "求人をローカルに集約して重複を除き、新着の情報をリアルタイムで表示するデスクトップアプリ。",
+      "rustProxyHub": "OpenAI・Anthropic互換API、モデルのルーティング、SSEストリーミングを備えたRust製のローカルゲートウェイ。",
+      "crmRiskManager": "リスク分析、可視化、Excelレポートを備えたCRM。Spring Boot、FastAPI、PostgreSQL、Redisを使用しています。"
     }
   }
 ,
@@ -285,15 +307,15 @@
     "joinConversation": "会話に参加するには"
   },
   "metadata": {
-    "title": "Matheus Sobral | フルスタック開発者 & サイバーセキュリティアナリスト",
-    "description": "Java、アーキテクチャ、クラウド基盤、オープンソースを扱うフルスタック開発とサイバーセキュリティのポートフォリオ。",
+    "title": "Matheus Sobral | フルスタック開発・データ分析",
+    "description": "Matheus Sobralのポートフォリオ。ERP「SICLO」のフルスタック開発・データ分析、Java製Mod、RustとTypeScriptの個人プロジェクト。",
     "about": {
       "title": "私について",
-      "description": "サイバーセキュリティとフルスタック開発の経験、スキル、経歴。"
+      "description": "ERP「SICLO」での職務経験、JavaとRustの個人プロジェクト、コンピュータサイエンスとサイバーセキュリティの学習。"
     },
     "projects": {
       "title": "プロジェクト",
-      "description": "Java、Web、サイバーセキュリティ、オープンソースのプロジェクト。"
+      "description": "Java、Rust、TypeScriptで作成したWeb・デスクトップアプリ、API、MinecraftのMod。"
     },
     "certifications": {
       "title": "認定資格",

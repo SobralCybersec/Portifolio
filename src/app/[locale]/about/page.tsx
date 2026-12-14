@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Navigation from '@/components/layout/Navigation';
 import RouteView from '@/components/layout/RouteView';
 import { GradientText } from '@/components/texts/AnimatedText';
+import CareerHighlights from '@/components/about/CareerHighlights';
 import type { AboutStoryItem } from '@/components/about/AboutScrollStory';
 import type { ExpertiseGroup } from '@/components/about/InteractiveExpertiseGrid';
 import type { Repo } from '@/components/projects/project-card-types';
@@ -137,7 +138,7 @@ export default function AboutPage() {
     {
       label: t('story.experienceLabel'),
       title: t('philosophy'),
-      body: `${t('philosophyText1')} ${t('philosophyText2')}`,
+      body: t('philosophyText1'),
       signal: t('story.experienceSignal'),
       detail: t('story.experienceDetail'),
       image: '/images/JinWoo-render-288.avif',
@@ -157,12 +158,12 @@ export default function AboutPage() {
   ];
 
   const expertiseGroups: ExpertiseGroup[] = [
-    { title: t('security'), items: [...new Set([...liveSkills.systems, ...liveSkills.backend, 'Spring Boot'])].slice(0, 10), ...expertiseVisuals[0] },
+    { title: t('security'), items: [...new Set(['C#', 'ASP.NET MVC', '.NET', 'Java', 'Spring Boot', ...liveSkills.systems, ...liveSkills.backend])].slice(0, 10), ...expertiseVisuals[0] },
     { title: t('development'), items: liveSkills.frontend, ...expertiseVisuals[1] },
-    { title: t('backend'), items: liveSkills.backend, ...expertiseVisuals[2] },
+    { title: t('backend'), items: ['SQL Server', 'Power BI', 'DAX', 'Python', 'Pandas', 'PostgreSQL', 'Redis'], ...expertiseVisuals[2] },
     { title: t('cybersecurity'), items: ['Penetration Testing', 'OWASP Top 10', 'Network Security', 'Cryptography', 'Kali Linux'], ...expertiseVisuals[3] },
     { title: t('securityTools'), items: ['Burp Suite', 'Nessus', 'Hashcat', 'Gobuster', 'BloodHound', 'Ghidra'], ...expertiseVisuals[4] },
-    { title: t('devtools'), items: [...new Set([...liveSkills.devops, 'Git', 'GitHub Actions', 'Maven'])].slice(0, 10), ...expertiseVisuals[5] },
+    { title: t('devtools'), items: [...new Set(['Git', 'Azure DevOps', 'GitHub Actions', 'Docker', 'Gradle', ...liveSkills.devops])].slice(0, 10), ...expertiseVisuals[5] },
     { title: t('aiTools'), items: ['ChatGPT', 'Claude', 'Gemini', 'OpenAPI', 'Swagger'], ...expertiseVisuals[6] },
     { title: t('execution'), items: ['Architecture', 'Automation', 'Testing', 'Delivery'], ...expertiseVisuals[7] },
   ];
@@ -207,6 +208,8 @@ export default function AboutPage() {
               <span>{t('profileSignal')}</span>
             </div>
           </header>
+
+          <CareerHighlights />
 
           <AboutScrollStory items={storyItems} sectionLabel={t('story.sectionLabel')} prompt={t('story.prompt')} traceLabel={t('story.traceLabel')} />
 

@@ -1,4 +1,5 @@
 const nextJest = require('next/jest');
+const { dirname } = require('node:path');
 
 const createJestConfig = nextJest({
   dir: './',
@@ -12,6 +13,7 @@ const customJestConfig = {
     'next/font/(.*)': '<rootDir>/test-mocks/next-font-google.js',
     '^next/font/google$': '<rootDir>/test-mocks/next-font-google.js',
     '^next/font/local$': '<rootDir>/test-mocks/next-font-local.js',
+    '^styled-jsx/style$': require.resolve('styled-jsx/style', { paths: [dirname(require.resolve('next/package.json'))] }),
   },
   testMatch: ['**/tests/**/*.test.[jt]s?(x)'],
   modulePathIgnorePatterns: ['<rootDir>/.next/'],

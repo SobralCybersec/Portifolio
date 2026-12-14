@@ -15,28 +15,26 @@
   },
   "hero": {
     "location": "Brazil",
-    "availability": "Open to internships",
-    "title": "Full-Stack Developer and Cybersecurity Analyst",
+    "title": "Full-Stack Developer & Data",
     "greeting": "",
-    "description": "Full-Stack Developer and Cybersecurity Analyst with 2+ years building Java systems with more than 1 million downloads in production. I study Computer Science at UNESA and Cybersecurity at FIAP, focusing on software architecture, performance, security, and API integration.",
+    "description": "I build features for the SICLO ERP at SH Formas e Andaimes with C#, SQL Server, and Power BI. I’ve also been developing and maintaining Java mods for Minecraft since 2023.",
     "highlights": {
-      "fullstack": "Java & Spring Boot",
-      "architecture": "Clean Code & REST APIs",
-      "tdd": "AWS & Redis",
-      "opensource": "1M+ Downloads"
+      "enterprise": "C# & .NET",
+      "java": "Java & Spring Boot",
+      "data": "SQL Server & Power BI",
+      "web": "React & TypeScript"
     },
     "cta": {
       "viewProjects": "View Projects",
-      "readBlog": "Blog",
+      "viewExperience": "View experience",
       "downloadCV": "Download CV"
     },
-    "openToOpportunities": "Online",
     "stats": {
-      "projects": "Projects",
-      "experience": "Experience",
-      "commits": "Commits"
+      "downloads": "Downloads of my mods",
+      "reports": "Power BI reports updated",
+      "since": "Started my Java projects"
     },
-    "ticker": "JAVA • SPRING BOOT • REST APIs • AWS • REDIS • DOCKER • CI/CD • OPEN SOURCE",
+    "ticker": "C# • ASP.NET MVC • SQL SERVER • POWER BI • JAVA • SPRING BOOT • RUST • TYPESCRIPT",
     "scrollCapabilities": "Capabilities respond to scrolling"
   },
   "skills": {
@@ -318,42 +316,66 @@
     "title": "About Me",
     "eyebrow": "ABOUT",
     "background": "Background",
-    "backgroundText1": "I am a Full-Stack Developer and Cybersecurity Analyst with 2+ years building Java systems with more than 1 million downloads in production. I study Computer Science at UNESA and Cybersecurity at Centro Universitário FIAP.",
-    "backgroundText2": "I focus on software architecture, performance, security, and API integration. I use Java, Spring Boot, Redis, SQL, and AWS to build REST APIs with clean code that's easy to extend.",
+    "backgroundText1": "I work on enterprise applications, data analysis, and independent software projects. I study Computer Science at Estácio (UNESA) and Cybersecurity at FIAP.",
+    "backgroundText2": "I started developing and maintaining Java mods for Minecraft in December 2023. I now also work across full-stack development and data on the SICLO ERP.",
     "expertise": "Skills",
     "security": "Languages & Back-end",
     "development": "Front-end",
-    "backend": "Database & Cache",
-    "cybersecurity": "Cybersecurity",
+    "backend": "Data & BI",
+    "cybersecurity": "Security research",
     "securityTools": "Security Tools",
     "devtools": "DevOps & Cloud",
     "aiTools": "AI & LLMs",
-    "execution": "Execution",
-    "philosophy": "Experience",
-    "philosophyText1": "Software Developer focused on Java since 2023. I develop and maintain Java applications with more than 1 million production downloads. I handle implementation, testing, debugging, and bug fixes throughout the development cycle.",
-    "philosophyText2": "Bungo Stray ERP · Full-Stack Developer focused on back-end (2026). Developed a multi-tenant ERP system with Java 17 and Spring Boot. Implemented JWT authentication with Spring Security, RBAC, password hashing with BCrypt and Argon2id, Cassandra persistence, and Redis caching.",
-  "profileSignal": "Profile",
-  "stackStatus": "Stack status / {count, plural, =0 {SYNCING} other {# REPOS}}",
-  "skillProjectsLabel": "SKILL PROJECTS",
-  "skillProjectsTitle": "Projects using {skill}",
-  "skillProjectsCount": "{count, plural, =0 {NO MATCHES} one {# PROJECT} other {# PROJECTS}}",
-  "skillProjectsLoading": "Loading matching projects…",
-  "skillProjectsEmpty": "No indexed projects match this skill yet.",
-  "story": {
+    "execution": "Engineering practices",
+    "philosophy": "Software development",
+    "philosophyText1": "I trace issues from the interface through to the database. I validate business rules with test cases and measure payload sizes and response times in simulated benchmarks.",
+    "profileSignal": "Profile",
+    "stackStatus": "Stack status / {count, plural, =0 {SYNCING} other {# REPOS}}",
+    "skillProjectsLabel": "SKILL PROJECTS",
+    "skillProjectsTitle": "Projects using {skill}",
+    "skillProjectsCount": "{count, plural, =0 {NO MATCHES} one {# PROJECT} other {# PROJECTS}}",
+    "skillProjectsLoading": "Loading matching projects…",
+    "skillProjectsEmpty": "No indexed projects match this skill yet.",
+    "story": {
       "backgroundLabel": "01 / BACKGROUND",
-      "backgroundSignal": "2+ YEARS / 1M+ DOWNLOADS",
+      "backgroundSignal": "Software development, data, and cybersecurity",
       "backgroundDetail": "Software architecture / performance / API integration",
-    "expertiseLabel": "02 / FOCUS",
-      "expertiseBody": "I work across secure systems, interfaces, data, cloud infrastructure, and AI-assisted workflows.",
-      "expertiseSignal": "7 DOMAINS / 1 SYSTEM",
+      "expertiseLabel": "02 / FOCUS",
+      "expertiseBody": "I use C# and SQL Server to implement business rules and Power BI and DAX to build metrics from data. My independent projects use Java, Rust, and TypeScript.",
+      "expertiseSignal": "C# / Java / SQL / Power BI",
       "expertiseDetail": "Languages / front-end / data / security / cloud / AI",
       "experienceLabel": "03 / EXPERIENCE",
       "experienceSignal": "BUILD / TEST / HARDEN",
-      "experienceDetail": "Production Java / multi-tenant ERP / authentication / cache",
+      "experienceDetail": "Business rules / testing / performance",
       "sectionLabel": "FIELD NOTES / 01",
       "prompt": "Scroll to trace the system",
       "traceLabel": "SCROLL / TRACE / BUILD",
       "moduleLabel": "/ module"
+    },
+    "career": {
+      "title": "Professional experience",
+      "sh": {
+        "title": "Full-Stack Development & Data Intern",
+        "period": "Sep 2026 – Present",
+        "erp": "I build and maintain features for the SICLO ERP with C#, ASP.NET MVC 5, Entity Framework 6, DevExpress, and React. I have also worked with .NET 9 APIs.",
+        "checks": "I added equipment quantity checks to delivery requests and increased test coverage for incomplete addresses from 3 to 5 scenarios.",
+        "data": "I built logistics reports with up to 8 conditional filters in SQL Server, updated 3 Power BI reports with DAX, and reconciled data with Python and Pandas."
+      },
+      "java": {
+        "title": "Independent Java Developer",
+        "period": "Dec 2023 – Present",
+        "reach": "I build and maintain Java mods for Minecraft. Projects I published on CurseForge and Modrinth have surpassed 1.2 million downloads.",
+        "engineering": "I work with Forge APIs, Mixin, Gradle, client–server synchronization, version compatibility, and fixes based on community reports.",
+        "collaboration": "I also contributed to Jujutsu Kaisen GT, a third-party project published on CurseForge."
+      }
+    },
+    "selectedProjects": {
+      "title": "Selected projects",
+      "viewCode": "View code",
+      "viewAll": "View all projects",
+      "hireMeOps": "Local-first desktop app that aggregates job listings, removes duplicates, and shows new listings in real time.",
+      "rustProxyHub": "Local Rust gateway with OpenAI- and Anthropic-compatible APIs, model routing, and SSE streaming.",
+      "crmRiskManager": "CRM with risk analysis, dashboards, and Excel reporting. It runs Spring Boot and FastAPI services with PostgreSQL and Redis."
     }
   },
   "notFound": {
@@ -370,15 +392,15 @@
     "joinConversation": "to join the conversation"
   },
   "metadata": {
-    "title": "Matheus Sobral | Full-Stack Developer & Cybersecurity Analyst",
-    "description": "Full-stack and cybersecurity portfolio covering Java, architecture, cloud infrastructure, and open-source work.",
+    "title": "Matheus Sobral | Full-Stack Developer & Data",
+    "description": "Matheus Sobral’s portfolio. Full-stack development and data at SICLO ERP, Java mods, and independent Rust and TypeScript projects.",
     "about": {
       "title": "About",
-      "description": "Background, skills, and experience in cybersecurity and full-stack development."
+      "description": "SICLO ERP experience, independent Java and Rust projects, and studies in Computer Science and Cybersecurity."
     },
     "projects": {
       "title": "Projects",
-      "description": "Java, web, cybersecurity, and open-source projects."
+      "description": "Java, Rust, and TypeScript software projects, including web apps, desktop apps, APIs, and Minecraft mods."
     },
     "certifications": {
       "title": "Certifications",

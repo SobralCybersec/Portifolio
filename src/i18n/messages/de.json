@@ -15,28 +15,26 @@
   },
   "hero": {
     "location": "Brasilien",
-    "availability": "Offen fur Praktika",
-    "title": "Full-Stack-Entwickler und Cybersicherheitsanalyst",
+    "title": "Full-Stack-Entwickler mit Schwerpunkt Daten",
     "greeting": "",
-    "description": "Full-Stack-Entwickler und Cybersicherheitsanalyst mit über 2 Jahren Erfahrung beim Bau von Java-Systemen mit mehr als 1 Million Downloads in Produktion. Ich studiere Informatik an der UNESA und Cybersicherheit am Centro Universitario FIAP, mit Fokus auf Softwarearchitektur, Leistung, Sicherheit und API-Integration.",
+    "description": "Ich entwickle Funktionen für das SICLO-ERP bei SH Formas e Andaimes mit C#, SQL Server und Power BI. Seit 2023 entwickle und pflege ich außerdem Minecraft-Mods in Java.",
     "highlights": {
-      "fullstack": "Java & Spring Boot",
-      "architecture": "Clean Code & REST APIs",
-      "tdd": "AWS & Redis",
-      "opensource": "1M+ Downloads"
+      "enterprise": "C# & .NET",
+      "java": "Java & Spring Boot",
+      "data": "SQL Server & Power BI",
+      "web": "React & TypeScript"
     },
     "cta": {
       "viewProjects": "Projekte Ansehen",
-      "readBlog": "Chatten",
+      "viewExperience": "Erfahrung ansehen",
       "downloadCV": "Lebenslauf Herunterladen"
     },
-    "openToOpportunities": "Online",
     "stats": {
-      "projects": "Projekte",
-      "experience": "Erfahrung",
-      "commits": "Commits"
+      "downloads": "Downloads meiner Mods",
+      "reports": "Aktualisierte Power-BI-Berichte",
+      "since": "Start meiner Java-Projekte"
     },
-    "ticker": "JAVA • SPRING BOOT • REST-APIs • AWS • REDIS • DOCKER • CI/CD • OPEN SOURCE",
+    "ticker": "C# • ASP.NET MVC • SQL SERVER • POWER BI • JAVA • SPRING BOOT • RUST • TYPESCRIPT",
     "scrollCapabilities": "Funktionen reagieren auf Scrollen"
   },
   "skills": {
@@ -232,42 +230,66 @@
     "title": "Über Mich",
     "eyebrow": "ÜBER MICH",
     "background": "Hintergrund",
-    "backgroundText1": "Ich bin Full-Stack-Entwickler und Cybersicherheitsanalyst. Seit über 2 Jahren entwickle ich Java-Systeme mit mehr als 1 Million Downloads in Produktion. Ich studiere Informatik an der UNESA und Cybersicherheit am Centro Universitario FIAP.",
-    "backgroundText2": "Ich konzentriere mich auf Softwarearchitektur, Leistung, Sicherheit und API-Integration. Mit Java, Spring Boot, Redis, SQL und AWS baue ich REST-APIs mit sauberem Code, der sich leicht erweitern lässt.",
+    "backgroundText1": "Ich arbeite an Unternehmensanwendungen, Datenanalysen und eigenen Softwareprojekten. Ich studiere Informatik an der Estácio (UNESA) und Cybersicherheit an der FIAP.",
+    "backgroundText2": "Seit Dezember 2023 entwickle und betreue ich Minecraft-Mods in Java. Heute arbeite ich außerdem an Full-Stack-Funktionen und Daten für das SICLO-ERP.",
     "expertise": "Fähigkeiten",
     "security": "Sprachen & Back-end",
     "development": "Front-end",
-    "backend": "Datenbank & Cache",
-    "cybersecurity": "Cybersicherheit",
+    "backend": "Daten und BI",
+    "cybersecurity": "Sicherheitsforschung",
     "securityTools": "Sicherheitstools",
     "devtools": "DevOps & Cloud",
     "aiTools": "KI & LLMs",
-    "execution": "Ausführung",
-    "philosophy": "Erfahrung",
-    "philosophyText1": "Softwareentwickler mit Schwerpunkt Java seit 2023. Ich entwickle und pflege große Java-Anwendungen mit mehr als 1 Million Downloads in Produktion. Ich übernehme Implementierung, Tests, Debugging und Fehlerbehebung über den gesamten Entwicklungszyklus.",
-    "philosophyText2": "Bungo Stray ERP · Full-Stack-Entwickler mit Schwerpunkt Back-end (2026). Entwicklung eines Multi-Tenant-ERP-Systems mit Java 17 und Spring Boot. Umsetzung von JWT-Authentifizierung mit Spring Security, RBAC, Passwort-Hashing mit BCrypt und Argon2id, Cassandra-Persistenz und Redis-Caching.",
-  "profileSignal": "Profil",
-  "stackStatus": "Stackstatus / {count, plural, =0 {SYNCHRONISIERE} other {# REPOS}}",
-  "skillProjectsLabel": "PROJEKTE NACH SKILL",
-  "skillProjectsTitle": "Projekte mit {skill}",
-  "skillProjectsCount": "{count, plural, =0 {KEINE TREFFER} one {# PROJEKT} other {# PROJEKTE}}",
-  "skillProjectsLoading": "Passende Projekte werden geladen…",
-  "skillProjectsEmpty": "Noch keine indizierten Projekte passen zu diesem Skill.",
-  "story": {
+    "execution": "Entwicklungspraxis",
+    "philosophy": "Softwareentwicklung",
+    "philosophyText1": "Ich untersuche Fehler von der Oberfläche bis zur Datenbank, prüfe Geschäftsregeln mit Testfällen und messe Antwortzeiten und Datenmengen in simulierten Benchmarks.",
+    "profileSignal": "Profil",
+    "stackStatus": "Stackstatus / {count, plural, =0 {SYNCHRONISIERE} other {# REPOS}}",
+    "skillProjectsLabel": "PROJEKTE NACH SKILL",
+    "skillProjectsTitle": "Projekte mit {skill}",
+    "skillProjectsCount": "{count, plural, =0 {KEINE TREFFER} one {# PROJEKT} other {# PROJEKTE}}",
+    "skillProjectsLoading": "Passende Projekte werden geladen…",
+    "skillProjectsEmpty": "Noch keine indizierten Projekte passen zu diesem Skill.",
+    "story": {
       "backgroundLabel": "01 / HINTERGRUND",
-      "backgroundSignal": "2+ JAHRE / 1M+ DOWNLOADS",
+      "backgroundSignal": "Softwareentwicklung, Daten und Cybersicherheit",
       "backgroundDetail": "Softwarearchitektur / Leistung / API-Integration",
-    "expertiseLabel": "02 / FOKUS",
-      "expertiseBody": "Ich arbeite mit sicheren Systemen, Interfaces, Daten, Cloud-Infrastruktur und KI-gestützten Workflows.",
-      "expertiseSignal": "7 BEREICHE / 1 SYSTEM",
+      "expertiseLabel": "02 / FOKUS",
+      "expertiseBody": "Ich setze Geschäftsregeln mit C# und SQL Server um und erstelle Kennzahlen mit Power BI und DAX. Für eigene Projekte nutze ich Java, Rust und TypeScript.",
+      "expertiseSignal": "C# / Java / SQL / Power BI",
       "expertiseDetail": "Sprachen / Frontend / Daten / Sicherheit / Cloud / KI",
       "experienceLabel": "03 / ERFAHRUNG",
       "experienceSignal": "BAUEN / TESTEN / HÄRTEN",
-      "experienceDetail": "Java in Produktion / Multi-Tenant-ERP / Authentifizierung / Cache",
+      "experienceDetail": "Geschäftsregeln / Tests / Leistung",
       "sectionLabel": "FELDNOTIZEN / 01",
       "prompt": "Scrollen, um das System zu verfolgen",
       "traceLabel": "SCROLLEN / VERFOLGEN / BAUEN",
       "moduleLabel": "/ Modul"
+    },
+    "career": {
+      "title": "Berufserfahrung",
+      "sh": {
+        "title": "Praktikant für Full-Stack-Entwicklung und Daten",
+        "period": "Sept. 2026 – heute",
+        "erp": "Ich entwickle und pflege Funktionen im SICLO-ERP mit C#, ASP.NET MVC 5, Entity Framework 6, DevExpress und React. Außerdem habe ich mit .NET-9-APIs gearbeitet.",
+        "checks": "Ich habe Mengenprüfungen für Geräte in Lieferanfragen umgesetzt und die Tests für unvollständige Adressen von 3 auf 5 Szenarien erweitert.",
+        "data": "Ich habe Logistikberichte mit bis zu 8 bedingten Filtern in SQL Server erstellt, 3 Power-BI-Berichte mit DAX aktualisiert und Daten mit Python und Pandas abgeglichen."
+      },
+      "java": {
+        "title": "Unabhängiger Java-Entwickler",
+        "period": "Dez. 2023 – heute",
+        "reach": "Ich entwickle und betreue Minecraft-Mods in Java. Meine Projekte auf CurseForge und Modrinth wurden mehr als 1,2 Millionen Mal heruntergeladen.",
+        "engineering": "Ich arbeite mit Forge-APIs, Mixin, Gradle und Client-Server-Synchronisierung, pflege die Kompatibilität und behebe von der Community gemeldete Fehler.",
+        "collaboration": "Ich habe auch zu Jujutsu Kaisen GT beigetragen, einem Drittprojekt auf CurseForge."
+      }
+    },
+    "selectedProjects": {
+      "title": "Ausgewählte Projekte",
+      "viewCode": "Code ansehen",
+      "viewAll": "Alle Projekte ansehen",
+      "hireMeOps": "Lokale Desktop-App, die Stellenangebote bündelt, Duplikate entfernt und neue Angebote in Echtzeit anzeigt.",
+      "rustProxyHub": "Lokales Rust-Gateway mit OpenAI- und Anthropic-kompatiblen APIs, Modell-Routing und SSE-Streaming.",
+      "crmRiskManager": "CRM mit Risikoanalyse, Dashboards und Excel-Berichten. Die Dienste nutzen Spring Boot, FastAPI, PostgreSQL und Redis."
     }
   }
 ,
@@ -285,15 +307,15 @@
     "joinConversation": "um der Unterhaltung beizutreten"
   },
   "metadata": {
-    "title": "Matheus Sobral | Full-Stack-Entwickler & Cybersicherheitsanalyst",
-    "description": "Portfolio für Full-Stack-Entwicklung und Cybersicherheit mit Java, Architektur, Cloud-Infrastruktur und Open-Source-Projekten.",
+    "title": "Matheus Sobral | Full-Stack-Entwickler mit Schwerpunkt Daten",
+    "description": "Portfolio von Matheus Sobral. Full-Stack-Entwicklung und Daten für SICLO, Java-Mods und eigene Projekte in Rust und TypeScript.",
     "about": {
       "title": "Über mich",
-      "description": "Erfahrung, Kenntnisse und Werdegang in Cybersicherheit und Full-Stack-Entwicklung."
+      "description": "Erfahrung mit dem SICLO-ERP, eigene Java- und Rust-Projekte sowie ein Studium in Informatik und Cybersicherheit."
     },
     "projects": {
       "title": "Projekte",
-      "description": "Java-, Web-, Cybersicherheits- und Open-Source-Projekte."
+      "description": "Softwareprojekte in Java, Rust und TypeScript mit Web- und Desktop-Anwendungen, APIs und Minecraft-Mods."
     },
     "certifications": {
       "title": "Zertifizierungen",

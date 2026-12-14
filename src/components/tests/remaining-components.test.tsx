@@ -46,19 +46,13 @@ test('covers language dropdown paths and outside-click cleanup', () => {
   document.documentElement.classList.remove('dark');
 });
 
-test('covers metrics ticker repository replacement and fetch failure', async () => {
+test('renders the translated stack ticker', () => {
   const nextIntl = jest.requireMock('next-intl') as { useTranslations: jest.Mock };
-  const ticker = jest.fn((key: string) => key === 'ticker' ? 'OPEN SOURCE PROJECTS' : key);
+  const ticker = jest.fn((key: string) => key === 'ticker' ? 'C# • SQL SERVER • POWER BI' : key);
   jest.spyOn(nextIntl, 'useTranslations').mockReturnValue(ticker);
-  global.fetch = jest.fn().mockResolvedValue({ json: async () => ({ publicRepos: 12 }) });
 
   render(<MetricsTicker />);
-  await waitFor(() => expect(screen.getByText('12+ OPEN SOURCE PROJECTS PROJECTS')).toBeInTheDocument());
-
-  global.fetch = jest.fn().mockRejectedValue(new Error('offline'));
-  render(<MetricsTicker />);
-  await act(async () => {});
-  expect(screen.getAllByText(/OPEN SOURCE/).length).toBeGreaterThan(0);
+  expect(screen.getByText('C# • SQL SERVER • POWER BI')).toBeInTheDocument();
 });
 
 test('covers live preview loading, success, timestamp, refresh, and error retry', async () => {

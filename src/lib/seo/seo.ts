@@ -1,15 +1,16 @@
 import type { Metadata } from 'next';
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://sobralcybersec.vercel.app').replace(/\/$/, '');
-export const SITE_NAME = 'Matheus Sobral | Full-Stack Developer & Cybersecurity Analyst';
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://portifolio-sobralcybersecs-projects.vercel.app').replace(/\/$/, '');
+export const SITE_NAME = 'Matheus Sobral | SobralCybersec';
 export const OG_IMAGE = '/images/og-default.png';
 
 export const PERSON_JSONLD = {
   '@type': 'Person',
   name: 'Matheus Sobral',
   alternateName: ['SobralCybersec', 'M.S', 'Matheus S.'],
-  description: 'Full-Stack Developer and Cybersecurity Analyst with 2+ years building Java systems with 1M+ downloads in production. Computer Science at UNESA, Cybersecurity at FIAP.',
-  jobTitle: 'Full-Stack Developer & Cybersecurity Analyst',
+  description: 'Full-stack development and data at the SICLO ERP, plus independent Java projects with over 1.2 million downloads. Computer Science at Estácio (UNESA) and Cybersecurity at FIAP.',
+  jobTitle: 'Full-Stack Development & Data Intern',
+  worksFor: { '@type': 'Organization', name: 'SH Formas e Andaimes' },
   url: SITE_URL,
   image: `${SITE_URL}/images/og-default.png`,
   nationality: { '@type': 'Country', name: 'Brazil' },
@@ -20,8 +21,13 @@ export const PERSON_JSONLD = {
   knowsAbout: [
     'Cybersecurity',
     'Full-Stack Development',
+    'C#',
+    'ASP.NET MVC',
+    'SQL Server',
+    'Power BI',
     'Java',
     'Spring Boot',
+    'Rust',
     'Next.js',
     'React',
     'TypeScript',
