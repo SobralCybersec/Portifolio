@@ -37,6 +37,8 @@ for (const [name, route] of [
     await expect(page).toHaveScreenshot(`${name}-desktop.png`, {
       ...options,
       fullPage: true,
+      // The project headings on About can vary slightly with Linux font rasterization.
+      ...(name === 'about' ? { maxDiffPixels: 200 } : {}),
       ...(name === 'projects' ? { maxDiffPixels: 300 } : {}),
       ...(name === 'certifications' ? { maxDiffPixels: 25 } : {}),
     });

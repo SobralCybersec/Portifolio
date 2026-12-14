@@ -16,7 +16,8 @@ export default defineConfig({
     include: ['tests/browser/**/*.spec.{ts,tsx}'],
     browser: {
       enabled: true,
-      provider: playwright({ launchOptions: { headless: true } }),
+      headless: true,
+      provider: playwright(),
       instances: [{ browser: 'chromium' }],
     },
   },

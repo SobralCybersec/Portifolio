@@ -21,8 +21,7 @@ const geistSans = localFont({
     { path: '../../../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2', weight: '700' },
   ],
   variable: '--font-geist-sans',
-  display: 'swap',
-  preload: false,
+  display: 'optional',
 });
 
 const geistMono = localFont({
