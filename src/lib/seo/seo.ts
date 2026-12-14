@@ -1,6 +1,11 @@
 import type { Metadata } from 'next';
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://portifolio-sobralcybersecs-projects.vercel.app').replace(/\/$/, '');
+const defaultSiteUrl = 'https://portifolio-sobralcybersecs-projects.vercel.app';
+const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const loopbackUrl = /^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?=[:/]|$)/i;
+const localUrlOnVercel = process.env.VERCEL === '1' && loopbackUrl.test(configuredSiteUrl ?? '');
+
+export const SITE_URL = (localUrlOnVercel ? defaultSiteUrl : configuredSiteUrl || defaultSiteUrl).replace(/\/$/, '');
 export const SITE_NAME = 'Matheus Sobral | SobralCybersec';
 export const OG_IMAGE = '/images/og-default.png';
 
