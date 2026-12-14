@@ -15,28 +15,26 @@
   },
   "hero": {
     "location": "巴西",
-    "availability": "开放实习机会",
-    "title": "全栈开发者和网络安全分析师",
+    "title": "全栈开发与数据分析",
     "greeting": "",
-    "description": "全栈开发者和网络安全分析师，拥有 2 年以上经验，开发的 Java 系统在生产环境中下载量超过 100 万。在 UNESA 学习计算机科学，在 Centro Universitario FIAP 学习网络安全，专注于软件架构、性能、安全和 API 集成。",
+    "description": "我在 SH Formas e Andaimes 使用 C#、SQL Server 和 Power BI 开发 SICLO ERP 功能。自 2023 年起，我也一直用 Java 开发和维护 Minecraft 模组。",
     "highlights": {
-      "fullstack": "Java & Spring Boot",
-      "architecture": "Clean Code & REST API",
-      "tdd": "AWS & Redis",
-      "opensource": "100万+下载"
+      "enterprise": "C# & .NET",
+      "java": "Java & Spring Boot",
+      "data": "SQL Server & Power BI",
+      "web": "React & TypeScript"
     },
     "cta": {
       "viewProjects": "查看项目",
-      "readBlog": "博客",
+      "viewExperience": "查看工作经历",
       "downloadCV": "下载简历"
     },
-    "openToOpportunities": "Online",
     "stats": {
-      "projects": "项目",
-      "experience": "经验",
-      "commits": "提交"
+      "downloads": "我的模组下载量",
+      "reports": "更新的 Power BI 报表",
+      "since": "开始开发 Java 项目的年份"
     },
-    "ticker": "JAVA • SPRING BOOT • REST API • AWS • REDIS • DOCKER • CI/CD • 开源",
+    "ticker": "C# • ASP.NET MVC • SQL SERVER • POWER BI • JAVA • SPRING BOOT • RUST • TYPESCRIPT",
     "scrollCapabilities": "随滚动响应的功能"
   },
   "skills": {
@@ -232,42 +230,66 @@
     "title": "关于我",
     "eyebrow": "关于",
     "background": "背景",
-    "backgroundText1": "我是一名全栈开发者和网络安全分析师，拥有 2 年以上经验，开发的 Java 系统在生产环境中下载量超过 100 万。我在 UNESA 学习计算机科学，在 Centro Universitario FIAP 学习网络安全。",
-    "backgroundText2": "我专注于软件架构、性能、安全和 API 集成。我使用 Java、Spring Boot、Redis、SQL 和 AWS 构建 REST API，保持代码清晰并便于扩展。",
+    "backgroundText1": "我从事企业应用开发、数据分析和独立软件开发。我在 Estácio（UNESA）学习计算机科学，在 FIAP 学习网络安全。",
+    "backgroundText2": "我于 2023 年 12 月开始用 Java 开发和维护 Minecraft 模组，目前也参与 SICLO ERP 的全栈开发和数据分析。",
     "expertise": "技能",
     "security": "语言 & 后端",
     "development": "前端",
-    "backend": "数据库 & 缓存",
-    "cybersecurity": "网络安全",
+    "backend": "数据与 BI",
+    "cybersecurity": "安全研究",
     "securityTools": "安全工具",
     "devtools": "DevOps & Cloud",
     "aiTools": "AI & LLM",
-    "execution": "执行",
-    "philosophy": "经验",
-    "philosophyText1": "专注于 Java 的软件开发者（2023 年起）。我开发和维护生产环境下载量超过 100 万的大型 Java 应用。我负责开发周期中的实现、测试、调试和错误修复。",
-    "philosophyText2": "Bungo Stray ERP · 专注后端的全栈开发者（2026 年）。使用 Java 17 和 Spring Boot 开发多租户 ERP 系统。实现 Spring Security JWT 身份验证、RBAC、BCrypt 与 Argon2id 密码哈希、Cassandra 持久化和 Redis 缓存。",
-  "profileSignal": "个人资料",
-  "stackStatus": "技术栈状态 / {count, plural, =0 {同步中} other {# 个仓库}}",
-  "skillProjectsLabel": "技能项目",
-  "skillProjectsTitle": "使用 {skill} 的项目",
-  "skillProjectsCount": "{count, plural, =0 {无匹配项目} other {# 个项目}}",
-  "skillProjectsLoading": "正在加载匹配项目…",
-  "skillProjectsEmpty": "暂时没有与此技能匹配的已索引项目。",
-  "story": {
+    "execution": "工程实践",
+    "philosophy": "软件开发",
+    "philosophyText1": "我从界面到数据库逐层排查问题，通过测试用例验证业务规则，并在模拟基准测试中测量响应时间和传输数据大小。",
+    "profileSignal": "个人资料",
+    "stackStatus": "技术栈状态 / {count, plural, =0 {同步中} other {# 个仓库}}",
+    "skillProjectsLabel": "技能项目",
+    "skillProjectsTitle": "使用 {skill} 的项目",
+    "skillProjectsCount": "{count, plural, =0 {无匹配项目} other {# 个项目}}",
+    "skillProjectsLoading": "正在加载匹配项目…",
+    "skillProjectsEmpty": "暂时没有与此技能匹配的已索引项目。",
+    "story": {
       "backgroundLabel": "01 / 背景",
-      "backgroundSignal": "2年以上 / 100万+下载",
+      "backgroundSignal": "软件开发、数据分析与网络安全",
       "backgroundDetail": "软件架构 / 性能 / API集成",
-    "expertiseLabel": "02 / 重点",
-      "expertiseBody": "我负责安全系统、界面、数据、云基础设施和 AI 辅助工作流。",
-      "expertiseSignal": "7个领域 / 1个系统",
+      "expertiseLabel": "02 / 重点",
+      "expertiseBody": "我使用 C# 和 SQL Server 实现业务规则，通过 Power BI 和 DAX 构建指标。我的独立项目主要使用 Java、Rust 和 TypeScript。",
+      "expertiseSignal": "C# / Java / SQL / Power BI",
       "expertiseDetail": "语言 / 前端 / 数据 / 安全 / 云 / AI",
       "experienceLabel": "03 / 经历",
       "experienceSignal": "构建 / 测试 / 加固",
-      "experienceDetail": "生产环境Java / 多租户ERP / 身份验证 / 缓存",
+      "experienceDetail": "业务规则 / 测试 / 性能",
       "sectionLabel": "现场笔记 / 01",
       "prompt": "滚动以追踪系统",
       "traceLabel": "滚动 / 追踪 / 构建",
       "moduleLabel": "/ 模块"
+    },
+    "career": {
+      "title": "工作经历",
+      "sh": {
+        "title": "全栈开发与数据分析实习生",
+        "period": "2026 年 9 月至今",
+        "erp": "我使用 C#、ASP.NET MVC 5、Entity Framework 6、DevExpress 和 React 开发并维护 SICLO ERP 功能，也参与过 .NET 9 API 开发。",
+        "checks": "我为配送请求添加了设备数量校验，并将地址不完整的测试场景从 3 个扩充到 5 个。",
+        "data": "我开发了在 SQL Server 中支持最多 8 个条件筛选的物流报表，用 DAX 更新了 3 份 Power BI 报表，并用 Python 和 Pandas 核对数据。"
+      },
+      "java": {
+        "title": "独立 Java 开发者",
+        "period": "2023 年 12 月至今",
+        "reach": "我用 Java 开发并维护 Minecraft 模组。我在 CurseForge 和 Modrinth 发布的项目累计下载量已超过 120 万次。",
+        "engineering": "我使用 Forge API、Mixin 和 Gradle，处理客户端与服务器同步、版本兼容以及社区反馈的缺陷。",
+        "collaboration": "我也为 CurseForge 上的第三方项目 Jujutsu Kaisen GT 做过贡献。"
+      }
+    },
+    "selectedProjects": {
+      "title": "精选项目",
+      "viewCode": "查看代码",
+      "viewAll": "查看所有项目",
+      "hireMeOps": "在本地汇集招聘信息、去重并实时展示新职位的桌面应用。",
+      "rustProxyHub": "基于 Rust 的本地网关，提供兼容 OpenAI 和 Anthropic 的 API，支持模型路由和 SSE 流式传输。",
+      "crmRiskManager": "提供风险分析、仪表盘和 Excel 报表的 CRM，使用 Spring Boot、FastAPI、PostgreSQL 和 Redis。"
     }
   }
 ,
@@ -285,15 +307,15 @@
     "joinConversation": "加入对话"
   },
   "metadata": {
-    "title": "Matheus Sobral | 全栈开发者 & 网络安全分析师",
-    "description": "涵盖 Java、架构、云基础设施和开源项目的全栈开发与网络安全作品集。",
+    "title": "Matheus Sobral | 全栈开发与数据分析",
+    "description": "Matheus Sobral 的作品集，涵盖 SICLO ERP 全栈开发与数据分析、Java 模组和 Rust、TypeScript 独立项目。",
     "about": {
       "title": "关于我",
-      "description": "网络安全与全栈开发领域的经历、技能和背景。"
+      "description": "SICLO ERP 工作经历、Java 和 Rust 独立项目，以及计算机科学和网络安全学习经历。"
     },
     "projects": {
       "title": "项目",
-      "description": "Java、Web、网络安全和开源项目。"
+      "description": "使用 Java、Rust 和 TypeScript 构建的软件项目，包括 Web 应用、桌面应用、API 和 Minecraft 模组。"
     },
     "certifications": {
       "title": "认证",

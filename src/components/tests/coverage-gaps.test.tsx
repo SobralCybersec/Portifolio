@@ -132,23 +132,23 @@ afterEach(() => {
 });
 
 describe('coverage-heavy visual components', () => {
-  test('renders Hero in localized light and dark states, with stats success and failure', async () => {
+  test('renders career metrics and selects the resume for the current locale', () => {
     const themes = jest.requireMock('next-themes') as { useTheme: jest.Mock };
-    const routing = jest.requireMock('@/i18n/config/routing') as { usePathname: jest.Mock };
+    const intl = jest.requireMock('next-intl') as { useLocale: () => string };
     jest.spyOn(themes, 'useTheme').mockReturnValue({ theme: 'light' });
-    jest.spyOn(routing, 'usePathname').mockReturnValue('/pt');
-    global.fetch = jest.fn().mockResolvedValue({ json: async () => ({ publicRepos: 12, yearsActive: 6, totalCommits: 3456 }) });
+    jest.spyOn(intl, 'useLocale').mockReturnValue('pt');
 
     const { rerender } = render(<Hero animateSection="hero" />);
-    await waitFor(() => expect(screen.getByText('12+')).toBeInTheDocument());
+    expect(screen.getByText('1,2 mi+')).toBeInTheDocument();
+    expect(screen.getByText('2023')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'cta.viewExperience' })).toHaveAttribute('href', '/about#experience');
     expect(screen.getByRole('link', { name: 'cta.downloadCV' })).toHaveAttribute('href', '/cv/cv.pdf');
     expect(screen.getByAltText('Matheus Sobral — Developer')).toHaveAttribute('src', '/images/JinWoo-BackFacing3-288.avif');
 
     jest.spyOn(themes, 'useTheme').mockReturnValue({ theme: 'dark' });
-    jest.spyOn(routing, 'usePathname').mockReturnValue('/en');
-    global.fetch = jest.fn().mockRejectedValue(new Error('offline'));
+    jest.spyOn(intl, 'useLocale').mockReturnValue('en');
     rerender(<Hero />);
-    await act(async () => {});
+    expect(screen.getByText('1.2M+')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'cta.downloadCV' })).toHaveAttribute('href', '/cv/cven.pdf');
     expect(screen.getByTestId('letter-glitch')).toBeInTheDocument();
   });

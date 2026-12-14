@@ -107,6 +107,10 @@ vi.mock('@/components/layout/Navigation', () => ({
   ),
 }));
 
+vi.mock('@/i18n/config/routing', () => ({
+  Link: (props: ComponentProps<'a'>) => <a {...props} />,
+}));
+
 vi.mock('@/components/home/ChapterIndex', () => ({
   default: () => null,
 }));
@@ -238,6 +242,8 @@ describe('locale pages', () => {
 
     expect(screen.getByRole('main')).toBeVisible();
     expect(screen.getByRole('heading', { name: 'about.title' })).toBeVisible();
+    expect(screen.getByRole('region', { name: 'about.career.title' })).toBeVisible();
+    expect(screen.getByRole('region', { name: 'about.selectedProjects.title' })).toBeVisible();
     expect(screen.getByRole('region', { name: 'about story' })).toBeVisible();
     expect(screen.getByRole('region', { name: 'expertise' })).toBeVisible();
     await waitFor(() => expect(fetch).toHaveBeenCalledWith('/api/github/repos'));

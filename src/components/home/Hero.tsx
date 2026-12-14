@@ -1,14 +1,12 @@
 'use client';
 
 import Image from 'next/image';
-import { ArrowRight, Briefcase, Code2, Github, Globe, MapPin, GitCommit, Download } from 'lucide-react';
+import { ArrowRight, Briefcase, CalendarDays, ChartColumn, Download, MapPin } from 'lucide-react';
 import { AnimatedText, GradientText } from '@/components/texts/AnimatedText';
 import { Typewriter } from '@/components/texts/Typewriter';
-import { useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
 import LetterGlitch from '@/components/effects/LetterGlitch';
-import { useTranslations } from 'next-intl';
-import { usePathname } from '@/i18n/config/routing';
+import { useLocale, useTranslations } from 'next-intl';
 import MetricsTicker from './MetricsTicker';
 import MagneticButton from '@/components/ui/MagneticButton';
 import ScrollVelocityRibbon from '@/components/effects/ScrollVelocityRibbon';
@@ -19,22 +17,21 @@ interface HeroProps {
 
 export default function Hero({ animateSection }: HeroProps) {
   const t = useTranslations('hero');
+  const locale = useLocale();
   const { theme } = useTheme();
-  const pathname = usePathname();
-  const locale = pathname.split('/')[1] || 'en';
-  const [statValues, setStatValues] = useState(['50+', '5Y', '1K+']);
+  const downloadCount = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(1_200_000);
 
   const stats = [
-    { label: t('stats.projects'), value: statValues[0], icon: Code2 },
-    { label: t('stats.experience'), value: statValues[1], icon: Briefcase },
-    { label: t('stats.commits'), value: statValues[2], icon: GitCommit },
+    { label: t('stats.downloads'), value: `${downloadCount}+`, icon: Download },
+    { label: t('stats.reports'), value: '3', icon: ChartColumn },
+    { label: t('stats.since'), value: '2023', icon: CalendarDays },
   ];
 
   const highlights = [
-    t('highlights.fullstack'),
-    t('highlights.architecture'),
-    t('highlights.tdd'),
-    t('highlights.opensource'),
+    t('highlights.enterprise'),
+    t('highlights.java'),
+    t('highlights.data'),
+    t('highlights.web'),
   ];
 
   const badges = [
@@ -43,21 +40,6 @@ export default function Hero({ animateSection }: HeroProps) {
     { src: '/images/badges/badge2.png', alt: 'Badge 3' },
     { src: '/images/badges/badge3.png', alt: 'Badge 4' },
   ];
-
-  useEffect(() => {
-    async function fetchStats() {
-      try {
-        const res = await fetch('/api/github/stats');
-        const data = await res.json();
-        setStatValues([
-          `${data.publicRepos}+`,
-          `${data.yearsActive}Y`,
-          `${Math.floor(data.totalCommits / 1000)}K+`,
-        ]);
-      } catch {}
-    }
-    fetchStats();
-  }, []);
 
   return (
     <section className="hero-section">
@@ -74,7 +56,7 @@ export default function Hero({ animateSection }: HeroProps) {
                 </span>
                 <span className="hero-badge hero-badge-outline">
                   <Briefcase className="w-3 h-3" />
-                  {t('availability')}
+                  SH Formas e Andaimes
                 </span>
               </div>
             </AnimatedText>
@@ -128,8 +110,8 @@ export default function Hero({ animateSection }: HeroProps) {
                   {t('cta.viewProjects')}
                   <ArrowRight className="w-4 h-4" />
                 </MagneticButton>
-                <MagneticButton href="/chat" variant="outline" className="hero-btn-secondary">
-                  {t('cta.readBlog')}
+                <MagneticButton href="/about#experience" variant="outline" className="hero-btn-secondary">
+                  {t('cta.viewExperience')}
                 </MagneticButton>
                 <a 
                   href={locale === 'pt' ? '/cv/cv.pdf' : '/cv/cven.pdf'}
@@ -190,10 +172,6 @@ export default function Hero({ animateSection }: HeroProps) {
                     unoptimized
                     sizes="288px"
                   />
-                </div>
-                <div className="hero-available-badge">
-                  <span className="hero-available-dot" />
-                  <span>{t('openToOpportunities')}</span>
                 </div>
               </div>
             </AnimatedText>

@@ -91,7 +91,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       template: `%s | ${t('title')}`,
     },
     description: t('description'),
-    keywords: ['Matheus Sobral', 'Matheus Sobral developer', 'Matheus Sobral cybersecurity', 'SobralCybersec', 'Matheus Sobral portfolio', 'portfolio', 'developer', 'full-stack', 'cybersecurity analyst', 'TypeScript', 'Next.js', 'React', 'Java', 'Spring Boot'],
+    keywords: ['Matheus Sobral', 'SobralCybersec', 'full-stack', 'SICLO ERP', 'C#', 'ASP.NET MVC', 'SQL Server', 'Power BI', 'Java', 'Spring Boot', 'Rust', 'React', 'TypeScript', 'cybersecurity'],
     alternates: {
       canonical: `/${locale}`,
       languages: Object.fromEntries(
@@ -145,6 +145,7 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
   const messages = await getMessages({ locale });
+  const t = await getTranslations({ locale, namespace: 'metadata' });
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -156,7 +157,7 @@ export default async function LocaleLayout({
       '@type': 'WebSite',
       name: SITE_NAME,
       url: SITE_URL,
-      description: 'Portfolio of Matheus Sobral — Full-Stack Developer and Cybersecurity Analyst',
+      description: t('description'),
       author: { '@type': 'Person', name: 'Matheus Sobral', url: SITE_URL },
       inLanguage: ['en', 'pt', 'es', 'fr', 'de', 'ja', 'zh'],
     },
