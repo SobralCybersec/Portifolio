@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { useEnhancedEffects } from '@/hooks/browser/useEnhancedEffects';
 import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -13,12 +14,9 @@ import type { ExpertiseGroup } from '@/components/about/InteractiveExpertiseGrid
 import type { Repo } from '@/components/projects/project-card-types';
 import ScrollEffect from '@/components/effects/ScrollEffect';
 import { useClickSound } from '@/hooks/audio/useClickSound';
-import { useHydrated } from '@/hooks/browser/useHydrated';
 import { deriveSkills } from '@/lib/profile/deriveSkills';
 import { filterProjectsBySkill } from '@/lib/profile/matchProjectsToSkill';
 
-const HexagonGrid = dynamic(() => import('@/components/effects/HexagonGrid'), { ssr: false });
-const ParticleBackground = dynamic(() => import('@/components/effects/ParticleBackground'), { ssr: false });
 const AboutParticleField = dynamic(() => import('@/components/about/AboutParticleField'), { ssr: false });
 const AboutScrollStory = dynamic(() => import('@/components/about/AboutScrollStory'));
 const InteractiveExpertiseGrid = dynamic(() => import('@/components/about/InteractiveExpertiseGrid'));
@@ -26,7 +24,6 @@ const SoloLevelingProjectCard = dynamic(() => import('@/components/projects/Solo
 
 export default function AboutPage() {
   useClickSound();
-  const mounted = useHydrated();
   const { theme } = useTheme();
   const t = useTranslations('about');
   const [repos, setRepos] = useState<Repo[]>([]);
@@ -34,13 +31,12 @@ export default function AboutPage() {
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
   const expertiseSectionRef = useRef<HTMLElement>(null);
   const skillProjectsRef = useRef<HTMLElement>(null);
+  const enhancedEffects = useEnhancedEffects();
   const [effectsReady, setEffectsReady] = useState(false);
-  const [webglReady, setWebglReady] = useState(false);
 
   useEffect(() => {
     const revealEffects = () => {
       setEffectsReady(true);
-      setWebglReady(true);
     };
 
     window.addEventListener('scroll', revealEffects, { once: true, passive: true });
@@ -172,22 +168,10 @@ export default function AboutPage() {
     <>
       <Navigation />
       <div className="page-grid-overlay" />
-      {effectsReady && mounted && theme === 'dark' && (
-        <div className="pointer-events-none fixed inset-0 z-[-2]">
-          <HexagonGrid
-            cellSize={60}
-            glowColor="rgba(168, 85, 247, 0.6)"
-            lineColor="rgba(168, 85, 247, 0.08)"
-            glowInterval={150}
-            maxSimultaneous={6}
-          />
-        </div>
-      )}
       <RouteView>
       <main className="relative min-h-screen overflow-x-clip pt-20">
-        {effectsReady && <ScrollEffect />}
-        {effectsReady && <ParticleBackground />}
-        {webglReady && (
+        {enhancedEffects && effectsReady && <ScrollEffect />}
+        {enhancedEffects && effectsReady && (
           <AboutParticleField
             className="z-0 opacity-55"
             particleColors={theme === 'light' ? ['#3b82f6', '#2563eb', '#8b5cf6'] : ['#a855f7', '#8b5cf6', '#3b82f6']}

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef } from 'react';
 
 interface ClickSparkProps {
   children: ReactNode;
+  enabled?: boolean;
   sparkColor?: string;
   sparkSize?: number;
   sparkRadius?: number;
@@ -23,6 +24,7 @@ interface Spark {
 /** Canvas click burst adapted from PersonalBlog's ClickSpark effect. */
 export default function ClickSpark({
   children,
+  enabled = true,
   sparkColor = '#a855f7',
   sparkSize = 9,
   sparkRadius = 20,
@@ -37,6 +39,7 @@ export default function ClickSpark({
   const reducedMotionRef = useRef(false);
 
   useEffect(() => {
+    if (!enabled) return;
     reducedMotionRef.current = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const canvas = canvasRef.current;
     const parent = canvas?.parentElement;
@@ -57,7 +60,7 @@ export default function ClickSpark({
 
     window.addEventListener('resize', resize);
     return () => window.removeEventListener('resize', resize);
-  }, []);
+  }, [enabled]);
 
   const draw = useCallback((timestamp: number) => {
     const canvas = canvasRef.current;
@@ -98,9 +101,13 @@ export default function ClickSpark({
   useEffect(() => {
     drawRef.current = draw;
     return () => {
-      if (animationRef.current !== null) cancelAnimationFrame(animationRef.current);
+      if (animationRef.current !== null) {
+        cancelAnimationFrame(animationRef.current);
+        animationRef.current = null;
+      }
+      sparksRef.current = [];
     };
-  }, [draw]);
+  }, [draw, enabled]);
 
   const handleClick = (event: React.MouseEvent<HTMLDivElement>) => {
     if (reducedMotionRef.current || !canvasRef.current) return;
@@ -117,8 +124,8 @@ export default function ClickSpark({
   };
 
   return (
-    <div className="relative w-full" onClick={handleClick}>
-      <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 h-full w-full" />
+    <div className="relative w-full" onClick={enabled ? handleClick : undefined}>
+      {enabled && <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 h-full w-full" />}
       {children}
     </div>
   );

@@ -19,8 +19,11 @@ for (const route of routes) {
 
     await expectNoHorizontalOverflow(page);
 
+    await page.getByRole('button', { name: 'Open menu' }).click();
+    await expectNoHorizontalOverflow(page);
+
     const landmarks = [
-      page.locator('nav').first(),
+      page.getByRole('navigation', { name: 'Menu', exact: true }),
       page.locator('main'),
     ];
 

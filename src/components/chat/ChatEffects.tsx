@@ -1,8 +1,10 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEnhancedEffects } from '@/hooks/browser/useEnhancedEffects';
 import Image from 'next/image';
 
 export default function ChatEffects() {
+  if (!useEnhancedEffects()) return null;
+
   return (
     <>
       {/* Retro sprite — static at bottom of viewport */}
@@ -22,7 +24,6 @@ export default function ChatEffects() {
           alt=""
           width={132}
           height={100}
-          priority
           unoptimized
           style={{
             width: 64,

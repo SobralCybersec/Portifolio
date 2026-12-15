@@ -48,7 +48,8 @@ for (const [name, route] of [
 test('navigation region visual regression', async ({ page }) => {
   await gotoReady(page, '/en/about');
   await stabilizeVisualLayers(page);
-  await expect(page.getByRole('navigation')).toHaveScreenshot('navigation.png', {
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(page.getByRole('navigation', { name: 'Menu', exact: true })).toHaveScreenshot('navigation.png', {
     animations: 'disabled',
   });
 });

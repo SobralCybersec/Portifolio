@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { useEnhancedEffects } from '@/hooks/browser/useEnhancedEffects';
 import Navigation from '@/components/layout/Navigation';
 import RouteView from '@/components/layout/RouteView';
 import { GradientText } from '@/components/texts/AnimatedText';
@@ -18,7 +19,6 @@ import MagneticLibraryGrid from '@/components/projects/MagneticLibraryGrid';
 import { LANGUAGE_FILTERS, TECH_STACK_FILTERS } from '@/lib/github/languageIcon';
 
 const HexagonGrid = dynamic(() => import('@/components/effects/HexagonGrid'), { ssr: false });
-const ParticleBackground = dynamic(() => import('@/components/effects/ParticleBackground'), { ssr: false });
 const ProjectReadmeModal = dynamic(() => import('@/components/projects/ProjectReadmeModal'), { ssr: false });
 const SoloLevelingProjectCard = dynamic(() => import('@/components/projects/SoloLevelingProjectCard'));
 
@@ -102,6 +102,7 @@ export default function ProjectsPage() {
   const { theme } = useTheme();
   const t = useTranslations('projects');
   const shouldReduceMotion = useReducedMotion();
+  const enhancedEffects = useEnhancedEffects();
   const [effectsReady, setEffectsReady] = useState(false);
   const [projects, setProjects] = useState<Repo[]>([]);
   const [loading, setLoading] = useState(true);
@@ -190,7 +191,7 @@ export default function ProjectsPage() {
       <Navigation />
       {shouldReduceMotion !== true && <ScrollProgress />}
       <div className="page-grid-overlay" />
-      {effectsReady && theme === 'dark' && (
+      {enhancedEffects && effectsReady && theme === 'dark' && (
         <div style={{ position: 'fixed', inset: 0, zIndex: -2, pointerEvents: 'none' }}>
           <HexagonGrid
             cellSize={60}
@@ -203,8 +204,7 @@ export default function ProjectsPage() {
       )}
       <RouteView>
       <main className="relative min-h-[100dvh] pt-20">
-        {effectsReady && <ScrollEffect />}
-        {effectsReady && <ParticleBackground />}
+        {enhancedEffects && effectsReady && <ScrollEffect />}
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <section className="relative overflow-hidden border-b border-[var(--border)] py-14 md:py-20">
             <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[var(--theme-primary)]/10 blur-3xl" />

@@ -125,10 +125,6 @@ export async function installStableApiMocks(
     reducedMotion: reducedMotion ? 'reduce' : 'no-preference',
   });
 
-  await page.addInitScript(() => {
-    localStorage.removeItem('bootComplete');
-  });
-
   await page.route('**/api/**', async (route) => {
     const url = new URL(route.request().url());
 
@@ -232,21 +228,14 @@ export async function gotoReady(
     content: 'nextjs-portal, [data-nextjs-toast], [data-nextjs-dialog-overlay] { display: none !important; }',
   });
 
-  /* The homepage has a client-side boot screen before <main> is mounted. */
-  if (path === '/en') {
-    await expect(page.getByRole('status')).toHaveCount(0, {
-      timeout: 10_000,
-    });
-  }
-
   const main = page.locator('main');
 
   await expect(main).toBeAttached();
   await expect(main).toBeVisible();
 
   if (path === '/en') {
-    await expect(page.locator('.hero-eyebrow [data-typewriter-output]')).toHaveText(en.hero.title);
-    await expect(page.locator('.hero-description [data-typewriter-output]')).toHaveText(en.hero.description);
+    await expect(page.locator('.hero-eyebrow')).toHaveText(en.hero.title);
+    await expect(page.locator('.hero-description')).toHaveText(en.hero.description);
   }
 
   await page.evaluate(async () => {

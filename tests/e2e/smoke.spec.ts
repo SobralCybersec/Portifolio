@@ -24,7 +24,7 @@ for (const route of routes) {
     await gotoReady(page, route);
 
     await expect(
-      page.locator('nav').first(),
+      page.getByRole('button', { name: 'Open menu' }),
     ).toBeVisible();
 
     await expect(

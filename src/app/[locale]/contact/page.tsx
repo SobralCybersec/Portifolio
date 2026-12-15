@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { useEnhancedEffects } from '@/hooks/browser/useEnhancedEffects';
 import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import { Github, Linkedin, Mail } from 'lucide-react';
@@ -14,11 +15,11 @@ import { useDeferredMount } from '@/hooks/browser/useDeferredMount';
 import { useHydrated } from '@/hooks/browser/useHydrated';
 
 const HexagonGrid = dynamic(() => import('@/components/effects/HexagonGrid'), { ssr: false });
-const ParticleBackground = dynamic(() => import('@/components/effects/ParticleBackground'), { ssr: false });
 
 export default function ContactPage() {
   useClickSound();
   const mounted = useHydrated();
+  const enhancedEffects = useEnhancedEffects();
   const effectsReady = useDeferredMount();
   const { theme } = useTheme();
   const t = useTranslations('contact');
@@ -34,7 +35,7 @@ export default function ContactPage() {
     <>
       <Navigation />
       <div className="page-grid-overlay" />
-      {effectsReady && mounted && theme === 'dark' && (
+      {enhancedEffects && effectsReady && mounted && theme === 'dark' && (
         <div className="pointer-events-none fixed inset-0 z-[-2]">
           <HexagonGrid
             cellSize={60}
@@ -47,8 +48,7 @@ export default function ContactPage() {
       )}
       <RouteView>
       <main className="relative overflow-hidden pt-20">
-        {effectsReady && <ScrollEffect />}
-        {effectsReady && <ParticleBackground />}
+        {enhancedEffects && effectsReady && <ScrollEffect />}
         <div className="relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
           <header className="mb-10 max-w-4xl md:mb-12">
             <AnimatedText className="mb-4">

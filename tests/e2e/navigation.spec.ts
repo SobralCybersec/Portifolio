@@ -74,7 +74,12 @@ test.describe('mobile menu', () => {
     });
 
     await expect(projectsLink).toBeVisible();
+    await projectsLink.focus();
+    await page.keyboard.press('Escape');
+    await expect(openMenu).toBeFocused();
+    await expect(openMenu).toHaveAttribute('aria-expanded', 'false');
 
+    await openMenu.click();
     await projectsLink.click();
 
     await expect(page).toHaveURL(/\/en\/projects\/?$/);

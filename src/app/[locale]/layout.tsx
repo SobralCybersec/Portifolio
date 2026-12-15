@@ -8,11 +8,9 @@ import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/config/routing';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import DynamicFavicon from '@/components/layout/DynamicFavicon';
-import { BackgroundMusic } from '@/components/media/BackgroundMusic';
 import { Analytics } from '@vercel/analytics/react';
 import { OPEN_GRAPH_LOCALES, OG_IMAGE, PERSON_JSONLD, SITE_NAME, SITE_URL } from '@/lib/seo/seo';
 import { PageTransitionProvider } from '@/components/layout/PageTransition';
-import MatrixBackground from '@/components/effects/MatrixBackground';
 
 const geistSans = localFont({
   src: [
@@ -176,9 +174,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
             <DynamicFavicon />
-            <BackgroundMusic autoPlay />
             <PageTransitionProvider>
-              <MatrixBackground />
               {children}
             </PageTransitionProvider>
             {process.env.VERCEL === '1' && <Analytics />}
