@@ -1,6 +1,13 @@
 import { expect, test } from '@playwright/test';
 import { gotoReady, maskedVisualOptions, prepareFullPageVisual, stabilizeVisualLayers } from '../support/browser';
 
+test.beforeEach(async ({ page }) => {
+  // Keep ambient effects consistent across Linux machines with different CPU counts.
+  await page.addInitScript(() => {
+    Object.defineProperty(window.navigator, 'hardwareConcurrency', { get: () => 4 });
+  });
+});
+
 test('homepage desktop visual regression', async ({ page }) => {
   await gotoReady(page, '/en');
   await stabilizeVisualLayers(page);

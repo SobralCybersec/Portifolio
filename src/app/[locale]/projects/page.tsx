@@ -202,9 +202,9 @@ export default function ProjectsPage() {
           />
         </div>
       )}
+      {enhancedEffects && effectsReady && <ScrollEffect />}
       <RouteView>
       <main className="relative min-h-[100dvh] pt-20">
-        {enhancedEffects && effectsReady && <ScrollEffect />}
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <section className="relative overflow-hidden border-b border-[var(--border)] py-14 md:py-20">
             <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[var(--theme-primary)]/10 blur-3xl" />

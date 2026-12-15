@@ -168,16 +168,17 @@ export default function AboutPage() {
     <>
       <Navigation />
       <div className="page-grid-overlay" />
-      <RouteView>
-      <main className="relative min-h-screen overflow-x-clip pt-20">
-        {enhancedEffects && effectsReady && <ScrollEffect />}
-        {enhancedEffects && effectsReady && (
+      {enhancedEffects && effectsReady && <ScrollEffect />}
+      {enhancedEffects && effectsReady && (
+        <div className="pointer-events-none fixed inset-0 z-[-1]" data-background-layer>
           <AboutParticleField
-            className="z-0 opacity-55"
+            className="opacity-55"
             particleColors={theme === 'light' ? ['#3b82f6', '#2563eb', '#8b5cf6'] : ['#a855f7', '#8b5cf6', '#3b82f6']}
           />
-        )}
-
+        </div>
+      )}
+      <RouteView>
+      <main className="relative min-h-screen overflow-x-clip pt-20">
         <div className="relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
           <header className="relative mb-16 max-w-4xl">
             <div className="mb-4">

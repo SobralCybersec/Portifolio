@@ -382,9 +382,9 @@ export default function CertificationsPage() {
           />
         </div>
       )}
+      {enhancedEffects && effectsReady && <ScrollEffect />}
       <RouteView>
       <main className="certification-page relative min-h-screen pt-20">
-        {enhancedEffects && effectsReady && <ScrollEffect />}
         <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">
           <section className="cert-hero">
             <div className="cert-hero-copy">

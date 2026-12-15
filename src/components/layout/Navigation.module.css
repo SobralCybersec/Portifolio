@@ -28,13 +28,26 @@
   font: 700 clamp(15px, 3.5vw, 19px)/1 var(--font-solo-heading);
   text-decoration: none;
   white-space: nowrap;
+  gap: 5px;
+  padding-inline-start: 8px;
 }
 
-.brand span {
+.brandIcon {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  background: center / contain no-repeat url('/images/icons/igris-64.webp');
+}
+
+:global(.light) .brandIcon {
+  background-image: url('/images/icons/beru-64.webp');
+}
+
+.brandName > span {
   color: var(--theme-primary);
 }
 
-:global(.light) .brand span {
+:global(.light) .brandName > span {
   color: var(--theme-accent);
 }
 
@@ -66,7 +79,7 @@
   border-radius: 14px;
   background: var(--bg-card);
   color: var(--text-primary);
-  box-shadow: 0 8px 28px rgb(0 0 0 / 20%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
 }
 
 .links {

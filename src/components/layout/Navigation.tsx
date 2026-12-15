@@ -47,7 +47,8 @@ export default function Navigation() {
     <>
       <header className={styles.header}>
         <Link href="/" className={styles.brand} prefetch={false}>
-          Sobral<span>Cybersec</span>
+          <span className={styles.brandIcon} aria-hidden="true" />
+          <span className={styles.brandName}>Sobral<span>Cybersec</span></span>
         </Link>
         <div
           className={styles.menu}

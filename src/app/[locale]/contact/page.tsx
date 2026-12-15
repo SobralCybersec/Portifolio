@@ -46,9 +46,9 @@ export default function ContactPage() {
           />
         </div>
       )}
+      {enhancedEffects && effectsReady && <ScrollEffect />}
       <RouteView>
       <main className="relative overflow-hidden pt-20">
-        {enhancedEffects && effectsReady && <ScrollEffect />}
         <div className="relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
           <header className="mb-10 max-w-4xl md:mb-12">
             <AnimatedText className="mb-4">

@@ -135,3 +135,23 @@ test('project search filters visible cards', async ({ page }) => {
     }),
   ).toHaveCount(0);
 });
+test('shows the theme mascot and flags in the compact navigation', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  await gotoReady(page, '/en');
+
+  const mascot = page.locator('header a span[aria-hidden="true"]');
+  await expect(mascot).toHaveCSS('background-image', /igris-64\.webp/);
+
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.getByRole('button', { name: 'Toggle theme' }).click();
+  await expect(mascot).toHaveCSS('background-image', /beru-64\.webp/);
+
+  const language = page.getByRole('button', { name: 'Select language' });
+  await expect(language.locator('img')).toHaveAttribute('src', '/images/flags/us.webp');
+  await language.click();
+  const portuguese = page.getByRole('button', { name: 'Português' });
+  await expect(portuguese.locator('img')).toHaveAttribute('src', '/images/flags/br.webp');
+  await expectNoHorizontalOverflow(page);
+  await portuguese.click();
+  await expect(page).toHaveURL(/\/pt\/?$/);
+});

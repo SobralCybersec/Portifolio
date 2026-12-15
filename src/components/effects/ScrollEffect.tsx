@@ -72,6 +72,8 @@ export default function ScrollEffect() {
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
+      data-background-layer
       style={{
         position: 'fixed',
         inset: 0,
