@@ -1,5 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { gzipSync } from 'node:zlib';
+import { NextResponse } from 'next/server';
 import { getLanguageImage } from '@/lib/github/languageIcon';
 
 const GITHUB_USERNAMES = ['SobralCybersec', 'MatheusSobralCSharp'];
@@ -281,7 +280,7 @@ async function fetchAllLanguages(
 }
 
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     const headers: HeadersInit = {
       'Accept': 'application/vnd.github+json',
@@ -363,20 +362,9 @@ export async function GET(request: NextRequest) {
       allLanguages: repo.allLanguages,
     }));
 
-    const payload = JSON.stringify(clientRepos);
-    const acceptsGzip = request.headers?.get?.('accept-encoding')?.includes('gzip') ?? false;
-    const responseHeaders = {
-      'Cache-Control': 'public, max-age=60, s-maxage=3600, stale-while-revalidate=86400',
-      'Content-Type': 'application/json; charset=utf-8',
-      Vary: 'Accept-Encoding',
-      ...(acceptsGzip ? { 'Content-Encoding': 'gzip' } : {}),
-    };
-
-    if (!acceptsGzip) {
-      return NextResponse.json(clientRepos, { headers: responseHeaders });
-    }
-
-    return new NextResponse(gzipSync(payload), { headers: responseHeaders });
+    return NextResponse.json(clientRepos, {
+      headers: { 'Cache-Control': 'public, max-age=60, s-maxage=3600, stale-while-revalidate=86400' },
+    });
   } catch (error) {
     console.warn('[github/repos]', error);
     return NextResponse.json([], {

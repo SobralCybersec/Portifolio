@@ -2,11 +2,8 @@ import { GET } from '../route';
 
 global.fetch = jest.fn();
 
-// Mock NextRequest and NextResponse
+// Mock the route response
 jest.mock('next/server', () => ({
-  NextRequest: class MockNextRequest {
-    constructor(public url: string) {}
-  },
   NextResponse: {
     json: (data: any, init?: { status?: number }) => ({
       json: async () => data,
@@ -16,8 +13,6 @@ jest.mock('next/server', () => ({
     }),
   },
 }));
-
-const { NextRequest } = require('next/server');
 
 describe('/api/github/repos', () => {
   beforeEach(() => {
@@ -50,19 +45,17 @@ describe('/api/github/repos', () => {
       .mockResolvedValueOnce({ ok: true, json: async () => mockRepos })
       .mockResolvedValueOnce({ ok: true, json: async () => [] });
 
-    const request = new NextRequest('http://localhost:3000/api/github/repos');
-    const response = await GET(request);
+    const response = await GET();
     const data = await response.json();
 
     expect(response.status).toBe(200);
-    expect(Array.isArray(data)).toBe(true);
+    expect(data).toEqual([expect.objectContaining({ id: 1, name: 'test-repo' })]);
   });
 
   it('returns an empty list when GitHub is unavailable', async () => {
     (global.fetch as jest.Mock).mockRejectedValue(new Error('Network error'));
 
-    const request = new NextRequest('http://localhost:3000/api/github/repos');
-    const response = await GET(request);
+    const response = await GET();
     const data = await response.json();
 
     expect(response.status).toBe(200);

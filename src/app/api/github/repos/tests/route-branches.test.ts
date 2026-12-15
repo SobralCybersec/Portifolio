@@ -48,7 +48,7 @@ test('enriches manual, video, image, and language fallback repositories', async 
     fetchMock.mockResolvedValueOnce(response({ TypeScript: 1, JavaScript: 2 }));
   }
   global.fetch = fetchMock;
-  const result = await GET({} as any);
+  const result = await GET();
   const data = await result.json();
   expect(data).toEqual(expect.arrayContaining([
     expect.objectContaining({ name: 'fiap-project', previewImage: expect.stringContaining('fiap') }),
@@ -68,11 +68,11 @@ test('handles failed README, language, and top-level requests', async () => {
     .mockResolvedValueOnce(response([]))
     .mockResolvedValueOnce(response('', false))
     .mockResolvedValueOnce(response({}, false));
-  const data = await (await GET({} as any)).json();
+  const data = await (await GET()).json();
   expect(data[0].allLanguages).toEqual([]);
 
   global.fetch = jest.fn().mockRejectedValue(new Error('offline'));
-  expect((await GET({} as any)).status).toBe(200);
+  expect((await GET()).status).toBe(200);
 });
 
 test('extracts small-image skips, HTML videos, and markdown videos', async () => {
@@ -82,7 +82,7 @@ test('extracts small-image skips, HTML videos, and markdown videos', async () =>
     .mockResolvedValueOnce(response([]))
     .mockResolvedValueOnce(response('demonstration <img width="40" src="https://example.test/tiny.png"><img src="https://example.test/demo.mp4"><video><source data-canonical-src="https://example.test/movie.webm"></video> ![clip](relative.mp4)'))
     .mockResolvedValueOnce(response({ TypeScript: 1 }));
-  const data = await (await GET({} as any)).json();
+  const data = await (await GET()).json();
   expect(data[0]).toEqual(expect.objectContaining({ isVideo: true, previewImage: 'https://example.test/movie.webm' }));
 });
 
@@ -96,7 +96,7 @@ test('finds HTML Demo attachments and relative Demo Preview videos', async () =>
     .mockResolvedValueOnce(response('## Demo Preview\n[Watch video](assets/demo.webm)'))
     .mockResolvedValueOnce(response({ TypeScript: 1 }));
 
-  const data = await (await GET({} as any)).json();
+  const data = await (await GET()).json();
   expect(data).toEqual(expect.arrayContaining([
     expect.objectContaining({
       name: 'attachment-demo',
@@ -121,7 +121,7 @@ test('keeps image links labeled Demonstration out of the video pipeline', async 
     .mockResolvedValueOnce(response('# Demonstração\n<img src="https://i.imgur.com/dGMMzq5.png">\n<img src="https://i.imgur.com/Of3A37u.png">'))
     .mockResolvedValueOnce(response({ TypeScript: 1 }));
 
-  const data = await (await GET({} as any)).json();
+  const data = await (await GET()).json();
   expect(data).toEqual(expect.arrayContaining([
     expect.objectContaining({
       name: 'SpringSecurityWeb',
@@ -143,7 +143,7 @@ test('keeps real project previews when README has no usable media', async () => 
     .mockResolvedValueOnce(response('No preview'))
     .mockResolvedValueOnce(response({ TypeScript: 1 }));
 
-  const data = await (await GET({} as any)).json();
+  const data = await (await GET()).json();
   expect(JSON.parse(data[0].previewImage)).toEqual(expect.arrayContaining([
     'https://i.imgur.com/dGMMzq5.png',
     'https://i.imgur.com/Of3A37u.png',
@@ -153,7 +153,7 @@ test('keeps real project previews when README has no usable media', async () => 
 
 test('returns unknown error for non-Error top-level failures', async () => {
   global.fetch = jest.fn().mockRejectedValue('offline');
-  const result = await GET({} as any);
+  const result = await GET();
   expect(result.status).toBe(200);
   expect(await result.json()).toEqual([]);
 });
@@ -162,7 +162,7 @@ test('returns empty list when one top-level GitHub response is not ok', async ()
   global.fetch = jest.fn()
     .mockResolvedValueOnce(response({}, false))
     .mockResolvedValueOnce(response([]));
-  const result = await GET({} as any);
+  const result = await GET();
   expect(result.status).toBe(200);
   expect(await result.json()).toEqual([]);
 });
