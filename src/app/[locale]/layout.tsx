@@ -2,6 +2,7 @@ import '../globals.css';
 import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import AmbientBackground from '@/components/effects/AmbientBackground';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -174,6 +175,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
             <DynamicFavicon />
+            <AmbientBackground />
             <PageTransitionProvider>
               {children}
             </PageTransitionProvider>

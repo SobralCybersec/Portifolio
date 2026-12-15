@@ -43,11 +43,7 @@ export default function AboutScrollStory({ items, sectionLabel, prompt, traceLab
       gsap.registerPlugin(ScrollTrigger);
 
       const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-      if (reducedMotion) {
-        gsap.set(cards, { clearProps: 'all', autoAlpha: 1 });
-        gsap.set(progress, { scaleY: 1 });
-        return;
-      }
+      if (reducedMotion) return;
 
       const isMobile = window.matchMedia?.('(max-width: 767px)').matches;
       const context = gsap.context(() => {
@@ -128,8 +124,8 @@ export default function AboutScrollStory({ items, sectionLabel, prompt, traceLab
   };
 
   return (
-    <section ref={sectionRef} className="relative min-h-[340vh]" aria-label={sectionLabel}>
-      <div className="sticky top-20 flex min-h-[calc(100vh-5rem)] items-center py-12 md:py-16">
+    <section ref={sectionRef} className="about-story relative min-h-[340vh]" aria-label={sectionLabel}>
+      <div className="about-story__sticky sticky top-20 flex min-h-[calc(100vh-5rem)] items-center py-12 md:py-16">
         <div className="grid w-full grid-cols-1 gap-8 lg:grid-cols-[minmax(0,0.28fr)_minmax(0,1fr)] lg:gap-16">
           <div className="flex flex-col justify-between gap-8 lg:min-h-[min(68vh,680px)]">
             <div>
@@ -149,7 +145,7 @@ export default function AboutScrollStory({ items, sectionLabel, prompt, traceLab
             </div>
           </div>
 
-          <div className="relative h-[min(68vh,680px)] min-h-[460px]" style={{ perspective: '1200px' }}>
+          <div className="about-story__cards relative h-[min(68vh,680px)] min-h-[460px]" style={{ perspective: '1200px' }}>
             {items.map((item, index) => (
               <article
                 key={item.label}

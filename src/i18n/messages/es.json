@@ -296,7 +296,7 @@
   "liveCoding": {
     "title": "CODIFICACIÓN EN VIVO",
     "description": "Codificación en vivo de mi flujo de desarrollo.",
-    "loadSession": "Cargar sesión",
+    "mediaError": "No se pudo cargar la imagen de la sesión.",
     "loading": "Cargando última sesión...",
     "lastUpdated": "Última actualización",
     "viewOnGithub": "Ver en GitHub",

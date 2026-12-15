@@ -210,7 +210,7 @@
   "liveCoding": {
     "title": "实时编码",
     "description": "来自开发工作流的实时编码。",
-    "loadSession": "加载会话",
+    "mediaError": "无法加载会话图像。",
     "loading": "加载最新会话...",
     "lastUpdated": "最后更新",
     "viewOnGithub": "在GitHub上查看",

@@ -157,6 +157,12 @@ export default function Hero({ animateSection }: HeroProps) {
             </ul>
           </div>
         </div>
+        <div className="hero-signal-ribbon">
+          <div className="hero-signal-ribbon__track">
+            <span>{t('ticker')}</span>
+            <span aria-hidden="true">{t('ticker')}</span>
+          </div>
+        </div>
       </div>
     </section>
   );

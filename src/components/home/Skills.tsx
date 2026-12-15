@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import type { ReactNode } from 'react';
 import Image from 'next/image';
+import DeferredDecorativeImage from '@/components/ui/DeferredDecorativeImage';
 import CapabilityRail from './CapabilityRail';
 import BongoCat from './BongoCat';
 import { deriveSkills, type Repo } from '@/lib/profile/deriveSkills';
@@ -55,11 +56,9 @@ export default function Skills({ animateSection, repos = [], techSignal }: Skill
                 className="skill-card group relative overflow-hidden"
                 suppressHydrationWarning
               >
-                <Image
+                <DeferredDecorativeImage
                   src={skill.background}
-                  alt=""
-                  fill
-                  unoptimized
+                  wrapperClassName="pointer-events-none absolute inset-0 z-0"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   className="theme-ambient-media pointer-events-none absolute inset-0 z-0 object-cover opacity-20 mix-blend-screen transition duration-700 group-hover:scale-105 group-hover:opacity-30"
                 />
@@ -94,11 +93,9 @@ export default function Skills({ animateSection, repos = [], techSignal }: Skill
 
         <div className="mt-10 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,0.42fr)]">
           <div className="relative min-w-0 overflow-hidden border border-[var(--border)] bg-[var(--bg-card)]/[0.35]">
-            <Image
+            <DeferredDecorativeImage
               src="/images/gifs/jinwoogf5.gif"
-              alt=""
-              fill
-              unoptimized
+              wrapperClassName="pointer-events-none absolute inset-0 z-0"
               sizes="(max-width: 1024px) 100vw, 65vw"
               className="theme-ambient-media pointer-events-none absolute inset-0 z-0 object-cover opacity-[0.08] mix-blend-screen"
             />
@@ -125,11 +122,9 @@ export default function Skills({ animateSection, repos = [], techSignal }: Skill
           <div className="min-w-0 space-y-6">
             {techSignal && (
               <div className="relative min-w-0 overflow-hidden border border-[var(--border)] bg-[var(--bg-card)]/[0.35]">
-                <Image
+                <DeferredDecorativeImage
                   src="/images/gifs/jinwoogf6.gif"
-                  alt=""
-                  fill
-                  unoptimized
+                  wrapperClassName="pointer-events-none absolute inset-0 z-0"
                   sizes="(max-width: 1024px) 100vw, 35vw"
                   className="theme-ambient-media pointer-events-none absolute inset-0 z-0 object-cover opacity-[0.08] mix-blend-screen"
                 />

@@ -296,7 +296,7 @@
   "liveCoding": {
     "title": "LIVE CODING",
     "description": "Live coding from my development workflow.",
-    "loadSession": "Load session",
+    "mediaError": "The session image could not load.",
     "loading": "Loading latest session...",
     "lastUpdated": "Last updated",
     "viewOnGithub": "View on GitHub",

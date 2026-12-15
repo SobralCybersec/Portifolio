@@ -9,8 +9,8 @@ import {
   useTransform,
 } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
+import DeferredDecorativeImage from '@/components/ui/DeferredDecorativeImage';
 
 export interface ExpertiseGroup {
   title: string;
@@ -24,57 +24,6 @@ interface InteractiveExpertiseGridProps {
   moduleLabel?: string;
   selectedSkill?: string | null;
   onSkillSelect?: (skill: string) => void;
-}
-
-function DeferredDecorativeImage({
-  src,
-  sizes,
-  className,
-  wrapperClassName,
-}: {
-  src: string;
-  sizes: string;
-  className: string;
-  wrapperClassName: string;
-}) {
-  const wrapperRef = useRef<HTMLSpanElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const wrapper = wrapperRef.current;
-    if (!wrapper || !('IntersectionObserver' in window)) {
-      setVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '0px' },
-    );
-
-    observer.observe(wrapper);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <span ref={wrapperRef} className={wrapperClassName} aria-hidden="true">
-      {visible && (
-        <Image
-          src={src}
-          alt=""
-          fill
-          unoptimized
-          sizes={sizes}
-          className={className}
-        />
-      )}
-    </span>
-  );
 }
 
 function ExpertiseCard({

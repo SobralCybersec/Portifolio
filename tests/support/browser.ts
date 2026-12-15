@@ -38,6 +38,8 @@ export const fixtureRepos = [
   },
 ] as const;
 
+const sessionGifUrl = 'https://github.com/SobralCybersec/SobralCybersec/releases/download/test/session.gif';
+
 interface StableMocksOptions {
   reducedMotion?: boolean;
 }
@@ -135,6 +137,10 @@ export async function installStableApiMocks(
         body = fixtureRepos;
         break;
 
+      case '/api/github/repos/SobralCybersec/SobralCybersec/readme':
+        body = { readme: `<img alt="Live Coding Session" src="${sessionGifUrl}">` };
+        break;
+
       case '/api/github/stats':
         body = {
           publicRepos: 42,
@@ -177,6 +183,11 @@ export async function installStableApiMocks(
       body: JSON.stringify(body),
     });
   });
+
+  await page.route(sessionGifUrl, (route) => route.fulfill({
+    contentType: 'image/gif',
+    body: Buffer.from('R0lGODlhAQABAIABAP///wAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', 'base64'),
+  }));
 
   await page.route('**/_next/static/css/**', async (route) => {
     const response = await route.fetch();
@@ -388,7 +399,7 @@ export async function stabilizeVisualLayers(page: Page) {
         scroll-behavior: auto !important;
       }
 
-      canvas {
+      canvas, .ambient-background__hexagons {
         visibility: hidden !important;
       }
 

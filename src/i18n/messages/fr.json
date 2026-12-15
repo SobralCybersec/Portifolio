@@ -296,7 +296,7 @@
   "liveCoding": {
     "title": "CODAGE EN DIRECT",
     "description": "Codage en direct depuis mon flux de développement.",
-    "loadSession": "Charger la session",
+    "mediaError": "Impossible de charger l’image de la session.",
     "loading": "Chargement de la dernière session...",
     "lastUpdated": "Dernière mise à jour",
     "viewOnGithub": "Voir sur GitHub",

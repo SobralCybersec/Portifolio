@@ -210,7 +210,7 @@
   "liveCoding": {
     "title": "LIVE-CODIERUNG",
     "description": "Live-Coding aus meinem Entwicklungsworkflow.",
-    "loadSession": "Aufzeichnung laden",
+    "mediaError": "Das Bild der Aufzeichnung konnte nicht geladen werden.",
     "loading": "Neueste Sitzung wird geladen...",
     "lastUpdated": "Zuletzt aktualisiert",
     "viewOnGithub": "Auf GitHub ansehen",

@@ -13,9 +13,10 @@ export default function LivePreview() {
   const gifMissingError = t('gifMissingError');
   const unknownError = t('unknownError');
   const [gifUrl, setGifUrl] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [lastUpdated, setLastUpdated] = useState<string>('');
+  const sectionRef = useRef<HTMLElement>(null);
   const requestRef = useRef<AbortController | null>(null);
 
   useEffect(() => () => requestRef.current?.abort(), []);
@@ -30,7 +31,7 @@ export default function LivePreview() {
 
     try {
       const response = await fetch(
-        'https://raw.githubusercontent.com/SobralCybersec/SobralCybersec/main/README.md',
+        '/api/github/repos/SobralCybersec/SobralCybersec/readme',
         { signal },
       );
 
@@ -38,10 +39,10 @@ export default function LivePreview() {
         throw new Error(readmeError);
       }
 
-      const text = await response.text();
+      const { readme } = await response.json() as { readme?: string | null };
 
-      const gifRegex = /<img\s+src="(https:\/\/github\.com\/SobralCybersec\/SobralCybersec\/releases\/download\/[^"]+\.gif)"/i;
-      const match = text.match(gifRegex);
+      const gifRegex = /<img\b[^>]*?\ssrc=["'](https:\/\/github\.com\/SobralCybersec\/SobralCybersec\/releases\/download\/[^"'<>]+\.gif)["']/i;
+      const match = readme?.match(gifRegex);
 
       if (signal.aborted) return;
       if (match && match[1]) {
@@ -51,6 +52,8 @@ export default function LivePreview() {
         if (dateMatch) {
           const dateStr = dateMatch[1].replace(/\./g, ' ').replace(/-/g, ':');
           setLastUpdated(dateStr);
+        } else {
+          setLastUpdated('');
         }
       } else {
         throw new Error(gifMissingError);
@@ -63,8 +66,25 @@ export default function LivePreview() {
     }
   }, [gifMissingError, readmeError, unknownError]);
 
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || !('IntersectionObserver' in window)) {
+      void fetchGifUrl();
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      observer.disconnect();
+      void fetchGifUrl();
+    }, { rootMargin: '0px 0px 120px' });
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, [fetchGifUrl]);
+
   return (
-    <section data-lazy-load="live-preview" className="relative overflow-hidden px-4 py-20 md:px-8 md:py-24">
+    <section ref={sectionRef} data-lazy-load="live-preview" className="relative overflow-hidden px-4 py-20 md:px-8 md:py-24">
       <div className="mx-auto w-full max-w-7xl">
         <div className="mb-10 flex flex-col items-start justify-between gap-6 border-b border-[var(--border)] pb-8 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
@@ -129,16 +149,16 @@ export default function LivePreview() {
                 </div>
               )}
 
-              {!loading && (error || !gifUrl) && (
+              {!loading && error && (
                 <div className="flex min-h-[220px] flex-col items-center justify-center gap-4">
-                  {error && <p role="status" className="text-[var(--text-muted)] font-mono text-sm">{error}</p>}
+                  <p role="status" className="text-[var(--text-muted)] font-mono text-sm">{error}</p>
                   <button
                     type="button"
                     onClick={fetchGifUrl}
                     className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--theme-accent)] px-4 py-2 text-sm font-semibold text-white hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-primary)]"
                   >
                     <Play className="size-4" aria-hidden />
-                    {t(error ? 'tryAgain' : 'loadSession')}
+                    {t('tryAgain')}
                   </button>
                 </div>
               )}
@@ -153,6 +173,7 @@ export default function LivePreview() {
                       className="object-contain"
                       loading="lazy"
                       unoptimized
+                      onError={() => setError(t('mediaError'))}
                     />
                     
                     <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity group-hover:opacity-100">

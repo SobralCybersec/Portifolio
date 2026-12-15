@@ -11,13 +11,11 @@ describe('LivePreview', () => {
     global.fetch = jest.fn()
       .mockResolvedValueOnce({
         ok: true,
-        text: async () => '<img src="https://github.com/SobralCybersec/SobralCybersec/releases/download/2026-08-24.12-34-56.gif">',
+        json: async () => ({ readme: '<img src="https://github.com/SobralCybersec/SobralCybersec/releases/download/2026-08-24.12-34-56.gif">' }),
       })
       .mockResolvedValueOnce({ ok: false })
-      .mockResolvedValueOnce({ ok: true, text: async () => '<p>no gif</p>' });
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ readme: '<p>no gif</p>' }) });
     render(<LivePreview />);
-    expect(global.fetch).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button', { name: 'loadSession' }));
     await waitFor(() => expect(screen.getByAltText('Live Coding Session')).toBeInTheDocument());
     expect(screen.getByText(/lastUpdated/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Refresh' }));
@@ -30,16 +28,14 @@ describe('LivePreview', () => {
     let resolveResponse: ((value: unknown) => void) | undefined;
     global.fetch = jest.fn().mockReturnValue(new Promise(resolve => { resolveResponse = resolve; }));
     const first = render(<LivePreview />);
-    fireEvent.click(screen.getByRole('button', { name: 'loadSession' }));
     first.unmount();
     await act(async () => {
-      resolveResponse?.({ ok: true, text: async () => '<p>cancelled</p>' });
+      resolveResponse?.({ ok: true, json: async () => ({ readme: '<p>cancelled</p>' }) });
     });
 
     let rejectResponse: ((reason?: unknown) => void) | undefined;
     global.fetch = jest.fn().mockReturnValue(new Promise((_resolve, reject) => { rejectResponse = reject; }));
     const second = render(<LivePreview />);
-    fireEvent.click(screen.getByRole('button', { name: 'loadSession' }));
     second.unmount();
     await act(async () => {
       rejectResponse?.('offline');
@@ -47,8 +43,6 @@ describe('LivePreview', () => {
 
     global.fetch = jest.fn().mockRejectedValue('offline');
     render(<LivePreview />);
-    expect(global.fetch).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button', { name: 'loadSession' }));
     await waitFor(() => expect(screen.getByText('Unknown error')).toBeInTheDocument());
   });
 });

@@ -3,104 +3,77 @@
 import { useEffect, useRef } from 'react';
 import { useReducedMotion } from 'framer-motion';
 
-/**
- * Permanent cmatrix-style glyph rain, painted on a canvas so it never triggers
- * React re-renders. Sits behind everything and outlives the boot overlay — this
- * is the "cmatrix permanence" the page keeps once SoloLevelingBoot unmounts.
- * Skipped entirely under reduced motion. Runs on a 16px glyph grid at ~18fps.
- */
-export default function MatrixBackground() {
+const glyphs = 'アイウエオカキクケコサシスセソ0123456789ABCDEF각성길드던전';
+const cellSize = 12;
+
+export default function MatrixBackground({ dense = false }: { dense?: boolean } = {}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (reduceMotion) {
-      return;
-    }
+    if (reduceMotion) return;
 
     const canvas = canvasRef.current;
-    if (!canvas) {
-      return;
-    }
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
 
-    const ctx = canvas.getContext('2d');
-    if (!ctx) {
-      return;
-    }
-
-    const glyphs = 'アイウエオカキクケコサシスセソ0123456789ABCDEF각성길드던전';
-    const cellSize = 16;
-    let width = 0;
-    let height = 0;
-    let columns = 0;
+    let frame = 0;
+    let timer = 0;
     let drops: number[] = [];
-    let raf = 0;
-    let last = 0;
-
-    const blue = 'rgba(60, 200, 255, 0.85)';
-    const purple = 'rgba(150, 93, 255, 0.78)';
-    const fade = 'rgba(2, 3, 10, 0.22)';
+    const delay = dense ? 65 : 125;
+    const spacing = dense ? 17 : 22;
 
     const resize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      columns = Math.ceil(width / cellSize);
-      drops = new Array(columns)
-        .fill(0)
-        .map(() => Math.floor((Math.random() * -height) / cellSize));
+      const scale = Math.min(1, (dense ? 960 : 420) / Math.max(window.innerWidth, window.innerHeight));
+      canvas.width = Math.max(1, Math.round(window.innerWidth * scale));
+      canvas.height = Math.max(1, Math.round(window.innerHeight * scale));
+      drops = Array.from(
+        { length: Math.ceil(canvas.width / spacing) },
+        () => Math.floor((Math.random() - 0.35) * canvas.height / cellSize),
+      );
+      ctx.font = `${cellSize}px monospace`;
+    };
+
+    const draw = () => {
+      if (document.hidden) return;
+
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.24)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.globalCompositeOperation = 'source-over';
+
+      for (let index = 0; index < drops.length; index += 1) {
+        const y = drops[index] * cellSize;
+        if (y >= 0 && y <= canvas.height) {
+          ctx.fillStyle = index % 3 === 0 ? '#38bdf8' : '#a855f7';
+          ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], index * spacing, y);
+        }
+        drops[index] = y > canvas.height && Math.random() > 0.94 ? 0 : drops[index] + 1;
+      }
+
+      timer = window.setTimeout(() => {
+        frame = window.requestAnimationFrame(draw);
+      }, delay);
+    };
+
+    const updateVisibility = () => {
+      window.clearTimeout(timer);
+      window.cancelAnimationFrame(frame);
+      if (!document.hidden) frame = window.requestAnimationFrame(draw);
     };
 
     resize();
+    updateVisibility();
     window.addEventListener('resize', resize);
-
-    const draw = (time: number) => {
-      raf = window.requestAnimationFrame(draw);
-      if (time - last < 55) {
-        return;
-      }
-      last = time;
-
-      ctx.fillStyle = fade;
-      ctx.fillRect(0, 0, width, height);
-      ctx.font = `${cellSize}px monospace`;
-
-      for (let i = 0; i < columns; i += 1) {
-        const char = glyphs[Math.floor(Math.random() * glyphs.length)];
-        const x = i * cellSize;
-        const y = drops[i] * cellSize;
-        ctx.fillStyle = i % 3 === 0 ? blue : purple;
-        ctx.fillText(char, x, y);
-
-        if (y > height && Math.random() > 0.975) {
-          drops[i] = 0;
-        }
-        drops[i] += 1;
-      }
-    };
-
-    raf = window.requestAnimationFrame(draw);
+    document.addEventListener('visibilitychange', updateVisibility);
 
     return () => {
-      window.cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+      window.cancelAnimationFrame(frame);
       window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', updateVisibility);
     };
-  }, [reduceMotion]);
+  }, [dense, reduceMotion]);
 
-  return (
-    <canvas
-      ref={canvasRef}
-      className="matrix-background"
-      aria-hidden="true"
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: -1,
-        width: '100%',
-        height: '100%',
-        pointerEvents: 'none',
-        opacity: 0.28,
-        mixBlendMode: 'screen',
-      }}
-    />
-  );
+  return reduceMotion ? null : <canvas ref={canvasRef} className="matrix-background" aria-hidden="true" />;
 }
