@@ -8,11 +8,9 @@ import ProjectsPage from '../projects/page';
 
 jest.mock('next/dynamic', () => (loader: () => Promise<unknown>) => {
   void Promise.resolve(loader()).catch(() => undefined);
-  function DynamicMock({ onComplete, onMenuToggle, children, repo }: { onComplete?: () => void; onMenuToggle?: () => void; children?: React.ReactNode; repo?: { name: string } }) {
+  function DynamicMock({ children, repo }: { children?: React.ReactNode; repo?: { name: string } }) {
     return (
       <div data-testid="dynamic-component">
-        {onComplete && <button onClick={onComplete}>complete boot</button>}
-        {onMenuToggle && <button onClick={onMenuToggle}>toggle menu</button>}
         {repo && <article>{repo.name}</article>}
         {children}
       </div>
@@ -66,21 +64,16 @@ afterEach(() => {
   localStorage.clear();
 });
 
-test('renders home gate, completes boot, and loads projects', async () => {
+test('renders the hero immediately and loads projects', async () => {
   global.fetch = jest.fn().mockResolvedValue({ json: async () => [repo] });
   render(<HomePage />);
   expect(screen.getByTestId('hero')).toBeInTheDocument();
-  fireEvent.click(screen.getByRole('button', { name: 'complete boot' }));
-  fireEvent.click(screen.getByRole('button', { name: 'toggle menu' }));
-  await waitFor(() => expect(screen.getByTestId('hero')).toBeInTheDocument());
-  expect(localStorage.getItem('bootComplete')).toBe('true');
-  expect(global.fetch).toHaveBeenCalledWith('/api/github/repos');
+  await waitFor(() => expect(global.fetch).toHaveBeenCalledWith('/api/github/repos'));
 });
 
 test('renders home with failed project request', async () => {
   global.fetch = jest.fn().mockRejectedValue(new Error('offline'));
   render(<HomePage />);
-  fireEvent.click(screen.getByRole('button', { name: 'complete boot' }));
   await waitFor(() => expect(screen.getByTestId('hero')).toBeInTheDocument());
 });
 

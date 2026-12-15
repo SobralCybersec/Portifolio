@@ -1,5 +1,6 @@
 {
   "nav": {
+    "music": "Music",
     "home": "Home",
     "about": "ABOUT",
     "projects": "PROJECTS",
@@ -8,6 +9,7 @@
     "chat": "CHAT",
     "contact": "CONTACT",
     "github": "GITHUB",
+    "menu": "Menu",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "selectLanguage": "Select language",
@@ -31,7 +33,8 @@
     },
     "stats": {
       "downloads": "Downloads of my mods",
-      "reports": "Power BI reports updated",
+      "githubContributions": "GitHub contributions (12 months)",
+      "githubUnavailable": "Contribution count unavailable",
       "since": "Started my Java projects"
     },
     "ticker": "C# • ASP.NET MVC • SQL SERVER • POWER BI • JAVA • SPRING BOOT • RUST • TYPESCRIPT",
@@ -295,6 +298,7 @@
   "liveCoding": {
     "title": "LIVE CODING",
     "description": "Live coding from my development workflow.",
+    "mediaError": "The session image could not load.",
     "loading": "Loading latest session...",
     "lastUpdated": "Last updated",
     "viewOnGithub": "View on GitHub",
@@ -375,7 +379,10 @@
       "viewAll": "View all projects",
       "hireMeOps": "Local-first desktop app that aggregates job listings, removes duplicates, and shows new listings in real time.",
       "rustProxyHub": "Local Rust gateway with OpenAI- and Anthropic-compatible APIs, model routing, and SSE streaming.",
-      "crmRiskManager": "CRM with risk analysis, dashboards, and Excel reporting. It runs Spring Boot and FastAPI services with PostgreSQL and Redis."
+      "crmRiskManager": "CRM with risk analysis, dashboards, and Excel reporting. It runs Spring Boot and FastAPI services with PostgreSQL and Redis.",
+      "portfolio": "Portfolio in seven languages with an MDX blog, theme switching, and GitHub integration.",
+      "urlShortener": "URL shortener with Redis caching, click counts, and an authenticated statistics dashboard.",
+      "qrGenerator": "REST API that generates QR codes from URLs and stores the images in Amazon S3."
     }
   },
   "notFound": {
@@ -426,6 +433,7 @@
     "learnMore": "Learn More"
   },
   "boot": {
+    "skip": "Skip intro",
     "authLine": "ACCESS :: GRANTED",
     "statusAria": "Shadow Monarch authorization sequence",
     "authorization": "Player authorization",

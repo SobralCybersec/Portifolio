@@ -2,6 +2,7 @@
 
 import './certifications.css';
 import dynamic from 'next/dynamic';
+import { useEnhancedEffects } from '@/hooks/browser/useEnhancedEffects';
 import Navigation from '@/components/layout/Navigation';
 import RouteView from '@/components/layout/RouteView';
 import { AnimatedText, GradientText } from '@/components/texts/AnimatedText';
@@ -19,7 +20,6 @@ import { useDeferredMount } from '@/hooks/browser/useDeferredMount';
 import type { CSSProperties } from 'react';
 
 const HexagonGrid = dynamic(() => import('@/components/effects/HexagonGrid'), { ssr: false });
-const ParticleBackground = dynamic(() => import('@/components/effects/ParticleBackground'), { ssr: false });
 
 interface Certification {
   name: string;
@@ -125,6 +125,7 @@ function tFallback(key: 'record' | 'verified' | 'inspect') {
 export default function CertificationsPage() {
   useClickSound();
   const mounted = useHydrated();
+  const enhancedEffects = useEnhancedEffects();
   const effectsReady = useDeferredMount();
   const { theme } = useTheme();
   const t = useTranslations('certifications');
@@ -370,7 +371,7 @@ export default function CertificationsPage() {
     <>
       <Navigation />
       <div className="page-grid-overlay" />
-      {effectsReady && mounted && theme === 'dark' && (
+      {enhancedEffects && effectsReady && mounted && theme === 'dark' && (
         <div style={{ position: 'fixed', inset: 0, zIndex: -2, pointerEvents: 'none' }}>
           <HexagonGrid 
             cellSize={60} 
@@ -381,10 +382,9 @@ export default function CertificationsPage() {
           />
         </div>
       )}
+      {enhancedEffects && effectsReady && <ScrollEffect />}
       <RouteView>
       <main className="certification-page relative min-h-screen pt-20">
-        {effectsReady && <ScrollEffect />}
-        {effectsReady && <ParticleBackground />}
         <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">
           <section className="cert-hero">
             <div className="cert-hero-copy">

@@ -1,7 +1,7 @@
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { renderToString } from 'react-dom/server.node';
-import { BackgroundMusic } from '../media/BackgroundMusic';
+import { BackgroundMusic, MusicToggle } from '../media/BackgroundMusic';
 import DynamicFavicon from '../layout/DynamicFavicon';
 import FilterDropdown from '../ui/FilterDropdown';
 import HexagonGrid from '../effects/HexagonGrid';
@@ -282,71 +282,58 @@ test('starts BongoCat motion after its first frame settles', () => {
   jest.useRealTimers();
 });
 
-test('covers favicon creation and background music boot completion', async () => {
+test('covers favicon creation and the dark music track', () => {
   render(<DynamicFavicon />);
-  await act(async () => {});
   expect(document.querySelector("link[rel~='icon']")).toHaveAttribute('href', '/images/favicon/Ahjin.svg');
 
-  localStorage.setItem('bootComplete', 'true');
-  const { container } = render(<BackgroundMusic autoPlay />);
-  await act(async () => {
-    await new Promise((resolve) => setTimeout(resolve, 0));
-  });
-  fireEvent(window, new Event('bootComplete'));
-  await act(async () => {});
-  expect(container.querySelector('audio')).toBeInTheDocument();
+  const play = jest.spyOn(HTMLMediaElement.prototype, 'play');
+  play.mockClear();
+  const { container } = render(<BackgroundMusic><MusicToggle /></BackgroundMusic>);
+  const audio = container.querySelector('audio')!;
+  const toggle = screen.getByRole('button');
+  expect(audio).toHaveAttribute('src', '/sounds/sound.mp3');
+  expect(audio).toHaveAttribute('preload', 'none');
+  expect(play).not.toHaveBeenCalled();
+
+  fireEvent.click(toggle);
+  fireEvent.playing(audio);
+  expect(play).toHaveBeenCalledTimes(1);
+  expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  expect(localStorage.getItem('portfolioMusic')).toBe('on');
+
+  const pause = jest.spyOn(HTMLMediaElement.prototype, 'pause');
+  jest.spyOn(audio, 'paused', 'get').mockReturnValue(false);
+  fireEvent.click(toggle);
+  fireEvent.pause(audio);
+  expect(pause).toHaveBeenCalled();
+  expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  expect(localStorage.getItem('portfolioMusic')).toBe('off');
 });
 
-test('covers existing light favicon and successful autoplay', async () => {
+test('uses the light track and handles autoplay blocked by the browser', async () => {
   const themes = jest.requireMock('next-themes') as { useTheme: jest.Mock };
-  jest.spyOn(themes, 'useTheme').mockReturnValue({ resolvedTheme: 'light', theme: 'light', setTheme: jest.fn() });
+  const theme = jest.spyOn(themes, 'useTheme');
+  theme.mockReturnValue({ resolvedTheme: 'light', theme: 'light', setTheme: jest.fn() });
   const existing = document.createElement('link');
   existing.rel = 'icon';
   document.head.appendChild(existing);
   render(<DynamicFavicon />);
-  await act(async () => {});
   expect(existing.href).toContain('Ahjin-white.svg');
 
-  localStorage.setItem('bootComplete', 'true');
-  const music = render(<BackgroundMusic autoPlay />);
-  await act(async () => {
-    await new Promise((resolve) => setTimeout(resolve, 0));
-  });
-  expect(document.querySelector('audio source')).toHaveAttribute('src', '/sounds/sound2.mp3');
-  const audio = music.container.querySelector('audio')!;
-  Object.defineProperty(audio, 'paused', { configurable: true, value: false });
-  jest.spyOn(themes, 'useTheme').mockReturnValue({ resolvedTheme: 'dark', theme: 'dark', setTheme: jest.fn() });
-  music.rerender(<BackgroundMusic autoPlay />);
-  await act(async () => {});
-});
-
-test('covers delayed successful music playback', async () => {
-  jest.useFakeTimers();
-  localStorage.setItem('bootComplete', 'true');
-  const music = render(<BackgroundMusic />);
-  act(() => jest.advanceTimersByTime(0));
-  act(() => jest.advanceTimersByTime(2000));
-  fireEvent.click(document.body);
-  await act(async () => {});
-  expect(music.container.querySelector('audio')).toBeInTheDocument();
-  music.unmount();
-  jest.useRealTimers();
-});
-
-test('covers delayed music playback and rejected autoplay', async () => {
-  jest.useFakeTimers();
-  localStorage.removeItem('bootComplete');
   const play = jest.spyOn(HTMLMediaElement.prototype, 'play').mockRejectedValue(new Error('blocked'));
-  const { container, unmount } = render(<BackgroundMusic />);
-  act(() => jest.advanceTimersByTime(0));
-  fireEvent(window, new Event('bootComplete'));
-  act(() => jest.advanceTimersByTime(2000));
-  fireEvent.click(document.body);
+  localStorage.setItem('portfolioMusic', 'on');
+
+  const music = render(<BackgroundMusic><MusicToggle /></BackgroundMusic>);
   await act(async () => {});
-  expect(container.querySelector('audio')).toBeInTheDocument();
-  unmount();
-  play.mockRestore();
-  jest.useRealTimers();
+  expect(music.container.querySelector('audio')).toHaveAttribute('src', '/sounds/sound2.mp3');
+  expect(screen.getByRole('button')).toHaveAttribute('aria-pressed', 'false');
+
+  play.mockClear();
+  theme.mockReturnValue({ resolvedTheme: 'dark', theme: 'dark', setTheme: jest.fn() });
+  music.rerender(<BackgroundMusic><MusicToggle /></BackgroundMusic>);
+  await act(async () => {});
+  expect(music.container.querySelector('audio')).toHaveAttribute('src', '/sounds/sound.mp3');
+  expect(play).toHaveBeenCalledTimes(1);
 });
 
 test('covers theme toggle and SafeImage local/default fallback paths', () => {

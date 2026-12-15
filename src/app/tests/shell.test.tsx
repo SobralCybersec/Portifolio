@@ -47,7 +47,7 @@ jest.mock('@/components/layout/DynamicFavicon', () => {
   return DynamicFaviconMock;
 });
 jest.mock('@/components/media/BackgroundMusic', () => {
-  function BackgroundMusicMock() { return null; }
+  function BackgroundMusicMock({ children }: { children: React.ReactNode }) { return children; }
   return { BackgroundMusic: BackgroundMusicMock };
 });
 jest.mock('@/components/layout/Navigation', () => {

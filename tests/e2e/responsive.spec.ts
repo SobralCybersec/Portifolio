@@ -19,8 +19,11 @@ for (const route of routes) {
 
     await expectNoHorizontalOverflow(page);
 
+    await page.getByRole('button', { name: 'Open menu' }).click();
+    await expectNoHorizontalOverflow(page);
+
     const landmarks = [
-      page.locator('nav').first(),
+      page.getByRole('navigation', { name: 'Menu', exact: true }),
       page.locator('main'),
     ];
 
@@ -56,3 +59,27 @@ for (const route of routes) {
     }
   });
 }
+
+test('keeps page effects fixed to the viewport during scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.addInitScript(() => {
+    Object.defineProperty(window.navigator, 'hardwareConcurrency', { get: () => 8 });
+    Object.defineProperty(window.navigator, 'deviceMemory', { get: () => 8 });
+  });
+
+  for (const route of ['/en/about', '/en/projects', '/en/certifications', '/en/contact']) {
+    await gotoReady(page, route);
+    if (!(await page.evaluate(() => matchMedia('(pointer: fine)').matches))) {
+      test.skip(true, 'The viewport canvas runs in the desktop effects mode.');
+    }
+
+    await page.evaluate(() => window.scrollTo({ top: 120, behavior: 'instant' }));
+    await expect(page.locator('canvas[data-background-layer]')).toBeAttached();
+    const layers = page.locator('[data-background-layer]');
+    await expect.poll(() => layers.evaluateAll(elements => elements.every(element => {
+      const rect = element.getBoundingClientRect();
+      return !element.closest('.portfolio-route-view') &&
+        rect.top === 0 && rect.bottom === window.innerHeight;
+    }))).toBe(true);
+  }
+});

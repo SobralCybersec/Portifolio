@@ -1,15 +1,30 @@
 'use client';
 
 import Image from 'next/image';
-import { ArrowRight, Briefcase, CalendarDays, ChartColumn, Download, MapPin } from 'lucide-react';
-import { AnimatedText, GradientText } from '@/components/texts/AnimatedText';
-import { Typewriter } from '@/components/texts/Typewriter';
+import { ArrowRight, Briefcase, CalendarDays, Download, GitPullRequest, MapPin } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
-import LetterGlitch from '@/components/effects/LetterGlitch';
+import dynamic from 'next/dynamic';
+import { useDeferredMount } from '@/hooks/browser/useDeferredMount';
+import { useEnhancedEffects } from '@/hooks/browser/useEnhancedEffects';
+import { Link } from '@/i18n/config/routing';
 import { useLocale, useTranslations } from 'next-intl';
-import MetricsTicker from './MetricsTicker';
-import MagneticButton from '@/components/ui/MagneticButton';
-import ScrollVelocityRibbon from '@/components/effects/ScrollVelocityRibbon';
+const LetterGlitch = dynamic(() => import('@/components/effects/LetterGlitch'), { ssr: false });
+
+function HeroBackdrop({ light }: { light: boolean }) {
+  const ready = useDeferredMount(1500);
+
+  return ready && (
+    <LetterGlitch
+      glitchColors={light ? ['#fff', '#f5f5f5', '#e5e5e5'] : ['#7c3aed', '#8b5cf6', '#a855f7']}
+      glitchSpeed={90}
+      centerVignette={false}
+      outerVignette
+      smooth={false}
+      vignetteColor={light ? '255,255,255' : '0,0,0'}
+    />
+  );
+}
 
 interface HeroProps {
   animateSection?: string;
@@ -19,11 +34,39 @@ export default function Hero({ animateSection }: HeroProps) {
   const t = useTranslations('hero');
   const locale = useLocale();
   const { theme } = useTheme();
+  const enhancedEffects = useEnhancedEffects();
   const downloadCount = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(1_200_000);
+
+  const [contributions, setContributions] = useState<number | null>();
+  const contributionCount = contributions == null ? undefined : new Intl.NumberFormat(locale).format(contributions);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadContributions() {
+      try {
+        const response = await fetch('/api/github/contributions', { signal: controller.signal });
+        if (!response.ok) throw new Error('GitHub contributions unavailable');
+        const { total } = await response.json();
+        if (!Number.isSafeInteger(total) || total < 0) throw new Error('Invalid GitHub contributions');
+        if (!controller.signal.aborted) setContributions(total);
+      } catch {
+        if (!controller.signal.aborted) setContributions(null);
+      }
+    }
+
+    void loadContributions();
+    return () => controller.abort();
+  }, []);
 
   const stats = [
     { label: t('stats.downloads'), value: `${downloadCount}+`, icon: Download },
-    { label: t('stats.reports'), value: '3', icon: ChartColumn },
+    {
+      label: t('stats.githubContributions'),
+      value: contributionCount ?? (contributions === null ? '—' : '…'),
+      status: contributions === null ? t('stats.githubUnavailable') : undefined,
+      icon: GitPullRequest,
+    },
     { label: t('stats.since'), value: '2023', icon: CalendarDays },
   ];
 
@@ -45,169 +88,112 @@ export default function Hero({ animateSection }: HeroProps) {
     <section className="hero-section">
       <div className="hero-inner">
         <div className="hero-grid">
-
-          {/* Left: content */}
           <div className="hero-left-col">
-            <AnimatedText delay={0}>
-              <div className="hero-badges" suppressHydrationWarning>
-                <span className="hero-badge">
-                  <MapPin className="w-3 h-3" />
-                  {t('location')}
-                </span>
-                <span className="hero-badge hero-badge-outline">
-                  <Briefcase className="w-3 h-3" />
-                  SH Formas e Andaimes
-                </span>
-              </div>
-            </AnimatedText>
-
-            <div className="hero-text-block">
-              <AnimatedText delay={0.1}>
-                <p className="hero-eyebrow">
-                  <Typewriter 
-                    text={t('title')} 
-                    duration={1.5}
-                    delay={0.5}
-                    cursor={false}
-                  />
-                </p>
-              </AnimatedText>
-              
-              <AnimatedText delay={0.2}>
-                <div className="animate-clip-intro">
-                  <h1 className="hero-name">
-                    {t('greeting')} <GradientText>Matheus Sobral</GradientText>
-                  </h1>
-                </div>
-              </AnimatedText>
-              
-              <AnimatedText delay={0.3}>
-                <p className="hero-description">
-                  <Typewriter 
-                    text={t('description')}
-                    duration={3}
-                    delay={2}
-                    cursor={false}
-                  />
-                </p>
-              </AnimatedText>
+            <div className="hero-badges">
+              <span className="hero-badge">
+                <MapPin className="size-3" aria-hidden />
+                {t('location')}
+              </span>
+              <span className="hero-badge hero-badge-outline">
+                <Briefcase className="size-3" aria-hidden />
+                SH Formas e Andaimes
+              </span>
             </div>
 
-            <AnimatedText delay={0.4}>
-              <div className="hero-highlights" suppressHydrationWarning>
-                {highlights.map((h) => (
-                  <div key={h} className="hero-highlight-item">
-                    <span className="hero-highlight-dot" />
-                    <span>{h}</span>
-                  </div>
-                ))}
-              </div>
-            </AnimatedText>
+            <div className="hero-text-block">
+              <p className="hero-eyebrow">{t('title')}</p>
+              <h1 className="hero-name">
+                {t('greeting')} <span className="hero-name-accent">Matheus Sobral</span>
+              </h1>
+              <p className="hero-description">{t('description')}</p>
+            </div>
 
-            <AnimatedText delay={0.5}>
-              <div className="hero-cta-row" suppressHydrationWarning>
-                <MagneticButton href="/projects" className="hero-btn-primary">
-                  {t('cta.viewProjects')}
-                  <ArrowRight className="w-4 h-4" />
-                </MagneticButton>
-                <MagneticButton href="/about#experience" variant="outline" className="hero-btn-secondary">
-                  {t('cta.viewExperience')}
-                </MagneticButton>
-                <a 
-                  href={locale === 'pt' ? '/cv/cv.pdf' : '/cv/cven.pdf'}
-                  download
-                  className="hero-btn-secondary"
-                >
-                  <Download className="w-4 h-4" />
-                  {t('cta.downloadCV')}
-                </a>
-              </div>
-            </AnimatedText>
+            <ul className="hero-highlights" role="list">
+              {highlights.map((highlight) => (
+                <li key={highlight} className="hero-highlight-item">
+                  <span className="hero-highlight-dot" aria-hidden />
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
 
-            <AnimatedText delay={0.7}>
-              <div className="flex gap-3 mt-6" suppressHydrationWarning>
-                {badges.map((badge, i) => (
-                  <div key={i} className="neon-badge">
-                    <div className="relative w-full h-full">
-                      <Image
-                        src={badge.src}
-                        alt={badge.alt}
-                        width={74}
-                        height={74}
-                        className="object-contain"
-                        quality={60}
-                        sizes="74px"
-                        style={theme === 'light' && i === 0 ? { filter: 'invert(1)' } : undefined}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </AnimatedText>
-          </div>
+            <div className="hero-cta-row">
+              <Link href="/projects" prefetch={false} className="hero-btn-primary">
+                {t('cta.viewProjects')}
+                <ArrowRight className="size-4" aria-hidden />
+              </Link>
+              <Link href="/about#experience" prefetch={false} className="hero-btn-secondary">
+                {t('cta.viewExperience')}
+              </Link>
+              <a
+                href={locale === 'pt' ? '/cv/cv.pdf' : '/cv/cven.pdf'}
+                download
+                className="hero-btn-secondary"
+              >
+                <Download className="size-4" aria-hidden />
+                {t('cta.downloadCV')}
+              </a>
+            </div>
 
-          {/* Right: image and stats */}
-          <div className="hero-right-col">
-            <AnimatedText critical>
-              <div className="hero-image-wrapper" suppressHydrationWarning>
-                <div className="hero-image-frame">
-                  {/* LetterGlitch Background */}
-                  <div className="hero-glitch-bg">
-                    <LetterGlitch
-                      glitchColors={theme === 'light' ? ['#ffffff', '#f5f5f5', '#e5e5e5'] : ['#7c3aed', '#8b5cf6', '#a855f7']}
-                      glitchSpeed={60}
-                      centerVignette={false}
-                      outerVignette={true}
-                      smooth={true}
-                      vignetteColor={theme === 'light' ? '255,255,255' : '0,0,0'}
-                    />
-                  </div>
+            <div className="flex flex-wrap gap-3">
+              {badges.map((badge, index) => (
+                <div key={badge.src} className="neon-badge">
                   <Image
-                    src={theme === 'light' ? '/images/JinWoo-BackFacing3-288.avif' : '/images/JinWoo-render-288.avif'}
-                    alt="Matheus Sobral — Developer"
-                    fill
-                    className="hero-img"
-                    fetchPriority="high"
-                    loading="eager"
-                    unoptimized
-                    sizes="288px"
+                    src={badge.src}
+                    alt={badge.alt}
+                    width={74}
+                    height={74}
+                    className="size-full object-contain"
+                    quality={60}
+                    sizes="74px"
+                    style={theme === 'light' && index === 0 ? { filter: 'invert(1)' } : undefined}
                   />
                 </div>
-              </div>
-            </AnimatedText>
-
-            <AnimatedText delay={0.4}>
-              <div className="hero-stats-grid" suppressHydrationWarning>
-                {stats.map((stat) => {
-                  const Icon = stat.icon;
-                  return (
-                    <div key={stat.label} className="hero-stat-card">
-                      <div className="hero-stat-icon">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <div className="hero-stat-value">{stat.value}</div>
-                        <div className="hero-stat-label">{stat.label}</div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </AnimatedText>
+              ))}
+            </div>
           </div>
 
-        </div>
+          <div className="hero-right-col">
+            <div className="hero-image-wrapper" suppressHydrationWarning>
+              <div className="hero-image-frame">
+                <div className="hero-glitch-bg" aria-hidden>
+                  {enhancedEffects && <HeroBackdrop light={theme === 'light'} />}
+                </div>
+                <Image
+                  src={theme === 'light' ? '/images/JinWoo-BackFacing3-288.avif' : '/images/JinWoo-render-288.avif'}
+                  alt="Matheus Sobral — Developer"
+                  fill
+                  className="hero-img"
+                  fetchPriority="high"
+                  loading="eager"
+                  unoptimized
+                  sizes="288px"
+                />
+              </div>
+            </div>
 
-        <div className="mt-10 border-y border-[var(--border)] bg-[var(--bg-card)]/[0.35] py-2 text-[var(--theme-primary)]" aria-label={t('scrollCapabilities')}>
-          <ScrollVelocityRibbon className="font-mono text-xs uppercase tracking-[0.22em]" baseVelocity={0.7}>
-            {highlights.join('  •  ')}
-          </ScrollVelocityRibbon>
+            <ul className="hero-stats-grid" role="list">
+              {stats.map(({ label, value, status, icon: Icon }) => (
+                <li key={label} className="hero-stat-card">
+                  <Icon className="hero-stat-icon size-5" aria-hidden />
+                  <div>
+                    <div className="hero-stat-label">{label}</div>
+                    <div className="hero-stat-value" title={status}>
+                      {status && <span className="sr-only">{status}</span>}
+                      <span aria-hidden={status ? true : undefined}>{value}</span>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-
-        {/* Metrics Ticker - Below Stats */}
-        <AnimatedText delay={0.6}>
-          <MetricsTicker />
-        </AnimatedText>
+        <div className="hero-signal-ribbon">
+          <div className="hero-signal-ribbon__track">
+            <span>{t('ticker')}</span>
+            <span aria-hidden="true">{t('ticker')}</span>
+          </div>
+        </div>
       </div>
     </section>
   );
