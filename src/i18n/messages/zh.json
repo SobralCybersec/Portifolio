@@ -1,5 +1,6 @@
 {
   "nav": {
+    "music": "音乐",
     "home": "首页",
     "about": "关于",
     "projects": "项目",
@@ -347,6 +348,7 @@
     "learnMore": "了解更多"
   },
   "boot": {
+    "skip": "跳过开场",
     "authLine": "访问 :: 已授权",
     "statusAria": "暗影君王授权序列",
     "authorization": "玩家授权",

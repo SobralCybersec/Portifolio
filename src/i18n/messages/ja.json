@@ -1,5 +1,6 @@
 {
   "nav": {
+    "music": "音楽",
     "home": "ホーム",
     "about": "について",
     "projects": "プロジェクト",
@@ -347,6 +348,7 @@
     "learnMore": "詳しく見る"
   },
   "boot": {
+    "skip": "イントロをスキップ",
     "authLine": "アクセス :: 許可",
     "statusAria": "シャドウモナーク認証シーケンス",
     "authorization": "プレイヤー認証",

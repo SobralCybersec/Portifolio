@@ -1,5 +1,6 @@
 {
   "nav": {
+    "music": "Musique",
     "home": "Accueil",
     "about": "À PROPOS",
     "projects": "PROJETS",
@@ -433,6 +434,7 @@
     "learnMore": "En savoir plus"
   },
   "boot": {
+    "skip": "Passer l’introduction",
     "authLine": "ACCÈS :: ACCORDÉ",
     "statusAria": "Séquence d’autorisation du Monarque des Ombres",
     "authorization": "Autorisation du joueur",

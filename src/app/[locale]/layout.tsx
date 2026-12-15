@@ -9,6 +9,7 @@ import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/config/routing';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import DynamicFavicon from '@/components/layout/DynamicFavicon';
+import { BackgroundMusic } from '@/components/media/BackgroundMusic';
 import { Analytics } from '@vercel/analytics/react';
 import { OPEN_GRAPH_LOCALES, OG_IMAGE, PERSON_JSONLD, SITE_NAME, SITE_URL } from '@/lib/seo/seo';
 import { PageTransitionProvider } from '@/components/layout/PageTransition';
@@ -176,9 +177,11 @@ export default async function LocaleLayout({
           <ThemeProvider>
             <DynamicFavicon />
             <AmbientBackground />
-            <PageTransitionProvider>
-              {children}
-            </PageTransitionProvider>
+            <BackgroundMusic>
+              <PageTransitionProvider>
+                {children}
+              </PageTransitionProvider>
+            </BackgroundMusic>
             {process.env.VERCEL === '1' && <Analytics />}
           </ThemeProvider>
         </NextIntlClientProvider>

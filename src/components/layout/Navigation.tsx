@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/config/routing';
 import LanguageSwitcher from './LanguageSwitcher';
 import ThemeToggle from './ThemeToggle';
+import { MusicToggle } from '@/components/media/BackgroundMusic';
 import styles from './Navigation.module.css';
 
 const destinations = [
@@ -66,6 +67,7 @@ export default function Navigation() {
             }
           }}
         >
+          <MusicToggle className={styles.music} />
           <button
             type="button"
             className={styles.trigger}

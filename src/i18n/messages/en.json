@@ -1,5 +1,6 @@
 {
   "nav": {
+    "music": "Music",
     "home": "Home",
     "about": "ABOUT",
     "projects": "PROJECTS",
@@ -432,6 +433,7 @@
     "learnMore": "Learn More"
   },
   "boot": {
+    "skip": "Skip intro",
     "authLine": "ACCESS :: GRANTED",
     "statusAria": "Shadow Monarch authorization sequence",
     "authorization": "Player authorization",

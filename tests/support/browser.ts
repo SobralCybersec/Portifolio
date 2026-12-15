@@ -122,6 +122,10 @@ export async function installStableApiMocks(
     reducedMotion = false,
   }: StableMocksOptions = {},
 ) {
+  await page.addInitScript(() => {
+    if (window.self === window.top) sessionStorage.setItem('portfolioIntroSeen', 'true');
+  });
+
   await page.emulateMedia({
     colorScheme: 'dark',
     reducedMotion: reducedMotion ? 'reduce' : 'no-preference',

@@ -1,5 +1,6 @@
 {
   "nav": {
+    "music": "Musik",
     "home": "Startseite",
     "about": "ÜBER MICH",
     "projects": "PROJEKTE",
@@ -347,6 +348,7 @@
     "learnMore": "Mehr erfahren"
   },
   "boot": {
+    "skip": "Intro überspringen",
     "authLine": "ZUGANG :: GEWÄHRT",
     "statusAria": "Autorisierungssequenz des Schattenmonarchen",
     "authorization": "Spielerautorisierung",

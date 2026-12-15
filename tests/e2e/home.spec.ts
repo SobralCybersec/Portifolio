@@ -34,3 +34,20 @@ test('keeps background motion available on lower-core devices', async ({ page })
   await expect(rain).toBeHidden();
   await expect(particles).toHaveCSS('animation-name', 'none');
 });
+
+test('shows a skippable intro on the first visit and exposes music controls', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/en', { waitUntil: 'domcontentloaded' });
+  const skip = page.getByRole('button', { name: 'Skip intro' });
+
+  await expect(skip).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Matheus Sobral/ })).toBeAttached();
+  await skip.click();
+  await expect(skip).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Music' })).toHaveAttribute('aria-pressed', 'false');
+
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('button', { name: 'Music' })).toBeVisible();
+  await expect(skip).toHaveCount(0);
+  expect(await page.evaluate(() => sessionStorage.getItem('portfolioIntroSeen'))).toBe('true');
+});

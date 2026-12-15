@@ -1,12 +1,16 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 import Hero from '@/components/home/Hero';
 import Navigation from '@/components/layout/Navigation';
 import RouteView from '@/components/layout/RouteView';
 import ScrollProgress from '@/components/effects/ScrollProgress';
+
+const SoloLevelingBoot = dynamic(() => import('@/components/loading-screen/SoloLevelingBoot'), { ssr: false });
+let introShownInDocument = false;
+const introSessionKey = 'portfolioIntroSeen';
 
 const Skills = dynamic(() => import('@/components/home/Skills'), { ssr: false });
 const Contact = dynamic(() => import('@/components/contact/Contact'), { ssr: false });
@@ -69,9 +73,31 @@ interface Repo {
 }
 
 export default function Page() {
+  const [introVisible, setIntroVisible] = useState(false);
+  const closeIntro = useCallback(() => setIntroVisible(false), []);
   const [repos, setRepos] = useState<Repo[]>([]);
   const [skillsReady, setSkillsReady] = useState(false);
   const skillsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (introShownInDocument || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    try {
+      if (sessionStorage.getItem(introSessionKey) === 'true') return;
+    } catch {
+      // Fall back to showing the intro once in the current document.
+    }
+
+    const frame = window.requestAnimationFrame(() => {
+      introShownInDocument = true;
+      try {
+        sessionStorage.setItem(introSessionKey, 'true');
+      } catch {
+        // Keep the in-memory guard when storage is disabled.
+      }
+      setIntroVisible(true);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => {
     if (!skillsReady) return;
@@ -102,6 +128,7 @@ export default function Page() {
 
   return (
     <>
+      {introVisible && <SoloLevelingBoot onComplete={closeIntro} />}
       <div className="page-grid-overlay" aria-hidden />
       <Navigation />
       <ScrollProgress />
