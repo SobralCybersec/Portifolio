@@ -10,6 +10,7 @@ test.beforeEach(async ({ page }) => {
 
 test('homepage desktop visual regression', async ({ page }) => {
   await gotoReady(page, '/en');
+  await expect(page.locator('.hero-stat-value').getByText('2,400', { exact: true })).toBeVisible();
   await stabilizeVisualLayers(page);
   await expect(page).toHaveScreenshot('homepage-desktop.png', {
     ...maskedVisualOptions(page),
@@ -22,6 +23,7 @@ test.describe('mobile visual regression', () => {
 
   test('homepage mobile visual regression', async ({ page }) => {
     await gotoReady(page, '/en');
+    await expect(page.locator('.hero-stat-value').getByText('2,400', { exact: true })).toBeVisible();
     await stabilizeVisualLayers(page);
     await expect(page).toHaveScreenshot('homepage-mobile.png', {
       ...maskedVisualOptions(page),

@@ -32,7 +32,8 @@
     },
     "stats": {
       "downloads": "Downloads meiner Mods",
-      "reports": "Aktualisierte Power-BI-Berichte",
+      "githubContributions": "GitHub-Beiträge (12 Monate)",
+      "githubUnavailable": "Anzahl der Beiträge nicht verfügbar",
       "since": "Start meiner Java-Projekte"
     },
     "ticker": "C# • ASP.NET MVC • SQL SERVER • POWER BI • JAVA • SPRING BOOT • RUST • TYPESCRIPT",
@@ -291,7 +292,10 @@
       "viewAll": "Alle Projekte ansehen",
       "hireMeOps": "Lokale Desktop-App, die Stellenangebote bündelt, Duplikate entfernt und neue Angebote in Echtzeit anzeigt.",
       "rustProxyHub": "Lokales Rust-Gateway mit OpenAI- und Anthropic-kompatiblen APIs, Modell-Routing und SSE-Streaming.",
-      "crmRiskManager": "CRM mit Risikoanalyse, Dashboards und Excel-Berichten. Die Dienste nutzen Spring Boot, FastAPI, PostgreSQL und Redis."
+      "crmRiskManager": "CRM mit Risikoanalyse, Dashboards und Excel-Berichten. Die Dienste nutzen Spring Boot, FastAPI, PostgreSQL und Redis.",
+      "portfolio": "Portfolio in sieben Sprachen mit MDX-Blog, Designwechsel und GitHub-Integration.",
+      "urlShortener": "URL-Kürzer mit Redis-Cache, Klickzählung und einem geschützten Statistik-Dashboard.",
+      "qrGenerator": "REST-API, die aus URLs QR-Codes erzeugt und die Bilder in Amazon S3 speichert."
     }
   }
 ,

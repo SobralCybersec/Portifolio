@@ -32,7 +32,8 @@
     },
     "stats": {
       "downloads": "自身のModのダウンロード数",
-      "reports": "更新したPower BIレポート",
+      "githubContributions": "GitHubへの貢献（過去12か月）",
+      "githubUnavailable": "貢献数を取得できません",
       "since": "Java開発を始めた年"
     },
     "ticker": "C# • ASP.NET MVC • SQL SERVER • POWER BI • JAVA • SPRING BOOT • RUST • TYPESCRIPT",
@@ -291,7 +292,10 @@
       "viewAll": "全プロジェクトを見る",
       "hireMeOps": "求人をローカルに集約して重複を除き、新着の情報をリアルタイムで表示するデスクトップアプリ。",
       "rustProxyHub": "OpenAI・Anthropic互換API、モデルのルーティング、SSEストリーミングを備えたRust製のローカルゲートウェイ。",
-      "crmRiskManager": "リスク分析、可視化、Excelレポートを備えたCRM。Spring Boot、FastAPI、PostgreSQL、Redisを使用しています。"
+      "crmRiskManager": "リスク分析、可視化、Excelレポートを備えたCRM。Spring Boot、FastAPI、PostgreSQL、Redisを使用しています。",
+      "portfolio": "MDXブログ、テーマ切り替え、GitHub連携を備えた7言語対応のポートフォリオ。",
+      "urlShortener": "Redisキャッシュ、クリック数の集計、認証付きの統計画面を備えたURL短縮サービス。",
+      "qrGenerator": "URLからQRコードを生成し、画像をAmazon S3に保存するREST API。"
     }
   }
 ,

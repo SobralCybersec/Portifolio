@@ -141,6 +141,10 @@ export async function installStableApiMocks(
         body = { readme: `<img alt="Live Coding Session" src="${sessionGifUrl}">` };
         break;
 
+      case '/api/github/contributions':
+        body = { total: 2400 };
+        break;
+
       case '/api/github/stats':
         body = {
           publicRepos: 42,

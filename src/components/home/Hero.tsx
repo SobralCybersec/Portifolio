@@ -1,7 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { ArrowRight, Briefcase, CalendarDays, ChartColumn, Download, MapPin } from 'lucide-react';
+import { ArrowRight, Briefcase, CalendarDays, Download, GitPullRequest, MapPin } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
 import dynamic from 'next/dynamic';
 import { useDeferredMount } from '@/hooks/browser/useDeferredMount';
@@ -36,9 +37,36 @@ export default function Hero({ animateSection }: HeroProps) {
   const enhancedEffects = useEnhancedEffects();
   const downloadCount = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(1_200_000);
 
+  const [contributions, setContributions] = useState<number | null>();
+  const contributionCount = contributions == null ? undefined : new Intl.NumberFormat(locale).format(contributions);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadContributions() {
+      try {
+        const response = await fetch('/api/github/contributions', { signal: controller.signal });
+        if (!response.ok) throw new Error('GitHub contributions unavailable');
+        const { total } = await response.json();
+        if (!Number.isSafeInteger(total) || total < 0) throw new Error('Invalid GitHub contributions');
+        if (!controller.signal.aborted) setContributions(total);
+      } catch {
+        if (!controller.signal.aborted) setContributions(null);
+      }
+    }
+
+    void loadContributions();
+    return () => controller.abort();
+  }, []);
+
   const stats = [
     { label: t('stats.downloads'), value: `${downloadCount}+`, icon: Download },
-    { label: t('stats.reports'), value: '3', icon: ChartColumn },
+    {
+      label: t('stats.githubContributions'),
+      value: contributionCount ?? (contributions === null ? '—' : '…'),
+      status: contributions === null ? t('stats.githubUnavailable') : undefined,
+      icon: GitPullRequest,
+    },
     { label: t('stats.since'), value: '2023', icon: CalendarDays },
   ];
 
@@ -145,12 +173,15 @@ export default function Hero({ animateSection }: HeroProps) {
             </div>
 
             <ul className="hero-stats-grid" role="list">
-              {stats.map(({ label, value, icon: Icon }) => (
+              {stats.map(({ label, value, status, icon: Icon }) => (
                 <li key={label} className="hero-stat-card">
                   <Icon className="hero-stat-icon size-5" aria-hidden />
                   <div>
                     <div className="hero-stat-label">{label}</div>
-                    <div className="hero-stat-value">{value}</div>
+                    <div className="hero-stat-value" title={status}>
+                      {status && <span className="sr-only">{status}</span>}
+                      <span aria-hidden={status ? true : undefined}>{value}</span>
+                    </div>
                   </div>
                 </li>
               ))}

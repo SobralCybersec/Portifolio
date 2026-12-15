@@ -32,7 +32,8 @@
     },
     "stats": {
       "downloads": "Descargas de mis mods",
-      "reports": "Informes de Power BI actualizados",
+      "githubContributions": "Contribuciones en GitHub (12 meses)",
+      "githubUnavailable": "Total de contribuciones no disponible",
       "since": "Inicio de mis proyectos en Java"
     },
     "ticker": "C# • ASP.NET MVC • SQL SERVER • POWER BI • JAVA • SPRING BOOT • RUST • TYPESCRIPT",
@@ -377,7 +378,10 @@
       "viewAll": "Ver todos los proyectos",
       "hireMeOps": "Aplicación de escritorio que reúne ofertas de empleo, elimina duplicados y muestra nuevas oportunidades en tiempo real.",
       "rustProxyHub": "Gateway local en Rust con APIs compatibles con OpenAI y Anthropic, enrutamiento de modelos y transmisión por SSE.",
-      "crmRiskManager": "CRM con análisis de riesgo, paneles e informes en Excel. Usa servicios en Spring Boot y FastAPI con PostgreSQL y Redis."
+      "crmRiskManager": "CRM con análisis de riesgo, paneles e informes en Excel. Usa servicios en Spring Boot y FastAPI con PostgreSQL y Redis.",
+      "portfolio": "Portafolio en siete idiomas con blog en MDX, cambio de tema e integración con GitHub.",
+      "urlShortener": "Acortador de URLs con caché en Redis, recuento de clics y un panel de estadísticas con autenticación.",
+      "qrGenerator": "API REST que genera códigos QR a partir de URLs y guarda las imágenes en Amazon S3."
     }
   }
 ,

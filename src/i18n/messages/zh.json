@@ -32,7 +32,8 @@
     },
     "stats": {
       "downloads": "我的模组下载量",
-      "reports": "更新的 Power BI 报表",
+      "githubContributions": "GitHub 贡献（过去 12 个月）",
+      "githubUnavailable": "无法获取贡献总数",
       "since": "开始开发 Java 项目的年份"
     },
     "ticker": "C# • ASP.NET MVC • SQL SERVER • POWER BI • JAVA • SPRING BOOT • RUST • TYPESCRIPT",
@@ -291,7 +292,10 @@
       "viewAll": "查看所有项目",
       "hireMeOps": "在本地汇集招聘信息、去重并实时展示新职位的桌面应用。",
       "rustProxyHub": "基于 Rust 的本地网关，提供兼容 OpenAI 和 Anthropic 的 API，支持模型路由和 SSE 流式传输。",
-      "crmRiskManager": "提供风险分析、仪表盘和 Excel 报表的 CRM，使用 Spring Boot、FastAPI、PostgreSQL 和 Redis。"
+      "crmRiskManager": "提供风险分析、仪表盘和 Excel 报表的 CRM，使用 Spring Boot、FastAPI、PostgreSQL 和 Redis。",
+      "portfolio": "支持七种语言的作品集，提供 MDX 博客、主题切换和 GitHub 集成。",
+      "urlShortener": "支持 Redis 缓存、点击统计和身份验证统计面板的短链接服务。",
+      "qrGenerator": "根据 URL 生成二维码并将图片保存到 Amazon S3 的 REST API。"
     }
   }
 ,
