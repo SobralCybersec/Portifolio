@@ -296,6 +296,7 @@
   "liveCoding": {
     "title": "LIVE CODING",
     "description": "Live coding from my development workflow.",
+    "loadSession": "Load session",
     "loading": "Loading latest session...",
     "lastUpdated": "Last updated",
     "viewOnGithub": "View on GitHub",

@@ -16,6 +16,8 @@ describe('LivePreview', () => {
       .mockResolvedValueOnce({ ok: false })
       .mockResolvedValueOnce({ ok: true, text: async () => '<p>no gif</p>' });
     render(<LivePreview />);
+    expect(global.fetch).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'loadSession' }));
     await waitFor(() => expect(screen.getByAltText('Live Coding Session')).toBeInTheDocument());
     expect(screen.getByText(/lastUpdated/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Refresh' }));
@@ -28,6 +30,7 @@ describe('LivePreview', () => {
     let resolveResponse: ((value: unknown) => void) | undefined;
     global.fetch = jest.fn().mockReturnValue(new Promise(resolve => { resolveResponse = resolve; }));
     const first = render(<LivePreview />);
+    fireEvent.click(screen.getByRole('button', { name: 'loadSession' }));
     first.unmount();
     await act(async () => {
       resolveResponse?.({ ok: true, text: async () => '<p>cancelled</p>' });
@@ -36,6 +39,7 @@ describe('LivePreview', () => {
     let rejectResponse: ((reason?: unknown) => void) | undefined;
     global.fetch = jest.fn().mockReturnValue(new Promise((_resolve, reject) => { rejectResponse = reject; }));
     const second = render(<LivePreview />);
+    fireEvent.click(screen.getByRole('button', { name: 'loadSession' }));
     second.unmount();
     await act(async () => {
       rejectResponse?.('offline');
@@ -43,6 +47,8 @@ describe('LivePreview', () => {
 
     global.fetch = jest.fn().mockRejectedValue('offline');
     render(<LivePreview />);
+    expect(global.fetch).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'loadSession' }));
     await waitFor(() => expect(screen.getByText('Unknown error')).toBeInTheDocument());
   });
 });

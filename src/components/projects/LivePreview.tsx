@@ -13,19 +13,25 @@ export default function LivePreview() {
   const gifMissingError = t('gifMissingError');
   const unknownError = t('unknownError');
   const [gifUrl, setGifUrl] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [lastUpdated, setLastUpdated] = useState<string>('');
-  const sectionRef = useRef<HTMLElement>(null);
-  const loadStartedRef = useRef(false);
+  const requestRef = useRef<AbortController | null>(null);
 
-  const fetchGifUrl = useCallback(async (guard?: { cancelled: boolean }) => {
+  useEffect(() => () => requestRef.current?.abort(), []);
+
+  const fetchGifUrl = useCallback(async () => {
+    requestRef.current?.abort();
+    const request = new AbortController();
+    requestRef.current = request;
+    const { signal } = request;
     setLoading(true);
     setError(null);
 
     try {
       const response = await fetch(
-        'https://raw.githubusercontent.com/SobralCybersec/SobralCybersec/main/README.md'
+        'https://raw.githubusercontent.com/SobralCybersec/SobralCybersec/main/README.md',
+        { signal },
       );
 
       if (!response.ok) {
@@ -37,7 +43,7 @@ export default function LivePreview() {
       const gifRegex = /<img\s+src="(https:\/\/github\.com\/SobralCybersec\/SobralCybersec\/releases\/download\/[^"]+\.gif)"/i;
       const match = text.match(gifRegex);
 
-      if (guard?.cancelled) return;
+      if (signal.aborted) return;
       if (match && match[1]) {
         setGifUrl(match[1]);
 
@@ -50,43 +56,15 @@ export default function LivePreview() {
         throw new Error(gifMissingError);
       }
     } catch (err) {
-      if (guard?.cancelled) return;
+      if (signal.aborted) return;
       setError(err instanceof Error ? err.message : unknownError);
     } finally {
-      if (!guard?.cancelled) setLoading(false);
+      if (!signal.aborted) setLoading(false);
     }
   }, [gifMissingError, readmeError, unknownError]);
 
-  useEffect(() => {
-    const guard = { cancelled: false };
-    const start = () => {
-      if (loadStartedRef.current) return;
-      loadStartedRef.current = true;
-      void fetchGifUrl(guard);
-    };
-
-    const section = sectionRef.current;
-    if (!section || !('IntersectionObserver' in window)) {
-      start();
-      return () => { guard.cancelled = true; };
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting) {
-        start();
-        observer.disconnect();
-      }
-    }, { rootMargin: '150px' });
-    observer.observe(section);
-
-    return () => {
-      guard.cancelled = true;
-      observer.disconnect();
-    };
-  }, [fetchGifUrl]);
-
   return (
-    <section ref={sectionRef} data-lazy-load="live-preview" className="relative overflow-hidden px-4 py-20 md:px-8 md:py-24">
+    <section data-lazy-load="live-preview" className="relative overflow-hidden px-4 py-20 md:px-8 md:py-24">
       <div className="mx-auto w-full max-w-7xl">
         <div className="mb-10 flex flex-col items-start justify-between gap-6 border-b border-[var(--border)] pb-8 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
@@ -132,15 +110,15 @@ export default function LivePreview() {
                 </span>
               </div>
               
-              <button
-                onClick={() => fetchGifUrl()}
+              {gifUrl && <button
+                onClick={fetchGifUrl}
                 disabled={loading}
                 className="flex items-center gap-2 px-3 py-1 text-sm text-[var(--text-muted)] hover:text-[var(--theme-primary)] transition-colors disabled:opacity-50"
                 aria-label={t('refresh')}
               >
                 <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
                 {t('refresh')}
-              </button>
+              </button>}
             </div>
 
             <div className="relative z-10 p-3 sm:p-5 md:p-6">
@@ -151,19 +129,16 @@ export default function LivePreview() {
                 </div>
               )}
 
-              {error && (
-                <div className="flex min-h-[220px] flex-col items-center justify-center sm:min-h-[360px] md:min-h-[560px]">
-                  <div className="text-red-500 mb-4">
-                    <svg className="w-16 h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                  </div>
-                  <p className="text-[var(--text-muted)] font-mono text-sm mb-4">{error}</p>
+              {!loading && (error || !gifUrl) && (
+                <div className="flex min-h-[220px] flex-col items-center justify-center gap-4">
+                  {error && <p role="status" className="text-[var(--text-muted)] font-mono text-sm">{error}</p>}
                   <button
-                    onClick={() => fetchGifUrl()}
-                    className="px-4 py-2 bg-[var(--theme-primary)] text-white rounded-lg hover:bg-[var(--theme-secondary)] transition-colors"
+                    type="button"
+                    onClick={fetchGifUrl}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--theme-accent)] px-4 py-2 text-sm font-semibold text-white hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-primary)]"
                   >
-                    {t('tryAgain')}
+                    <Play className="size-4" aria-hidden />
+                    {t(error ? 'tryAgain' : 'loadSession')}
                   </button>
                 </div>
               )}

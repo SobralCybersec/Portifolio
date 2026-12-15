@@ -296,6 +296,7 @@
   "liveCoding": {
     "title": "CODIFICAÇÃO AO VIVO",
     "description": "Codificação ao vivo do meu fluxo de desenvolvimento.",
+    "loadSession": "Carregar sessão",
     "loading": "Carregando última sessão...",
     "lastUpdated": "Última atualização",
     "viewOnGithub": "Ver no GitHub",

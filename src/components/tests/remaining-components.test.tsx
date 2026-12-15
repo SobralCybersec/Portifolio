@@ -59,6 +59,7 @@ test('covers live preview loading, success, timestamp, refresh, and error retry'
   const successText = '<img src="https://github.com/SobralCybersec/SobralCybersec/releases/download/2026-01-02.03-04-05/demo.gif">';
   global.fetch = jest.fn().mockResolvedValue({ ok: true, text: async () => successText });
   render(<LivePreview />);
+  fireEvent.click(screen.getByRole('button', { name: 'loadSession' }));
   await waitFor(() => expect(screen.getByAltText('Live Coding Session')).toBeInTheDocument());
   expect(screen.getByText(/2026:01:02 03:04:05/)).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Refresh' }));
@@ -66,6 +67,7 @@ test('covers live preview loading, success, timestamp, refresh, and error retry'
 
   global.fetch = jest.fn().mockResolvedValue({ ok: false, text: async () => '' });
   render(<LivePreview />);
+  fireEvent.click(screen.getByRole('button', { name: 'loadSession' }));
   await waitFor(() => expect(screen.getByText('Failed to fetch README')).toBeInTheDocument());
   fireEvent.click(screen.getByRole('button', { name: 'tryAgain' }));
   await waitFor(() => expect(global.fetch).toHaveBeenCalledTimes(2));

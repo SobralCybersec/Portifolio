@@ -210,6 +210,7 @@
   "liveCoding": {
     "title": "ライブコーディング",
     "description": "開発ワークフローのライブコーディング。",
+    "loadSession": "セッションを読み込む",
     "loading": "最新のセッションを読み込み中...",
     "lastUpdated": "最終更新",
     "viewOnGithub": "GitHubで見る",

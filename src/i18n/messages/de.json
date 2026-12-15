@@ -210,6 +210,7 @@
   "liveCoding": {
     "title": "LIVE-CODIERUNG",
     "description": "Live-Coding aus meinem Entwicklungsworkflow.",
+    "loadSession": "Aufzeichnung laden",
     "loading": "Neueste Sitzung wird geladen...",
     "lastUpdated": "Zuletzt aktualisiert",
     "viewOnGithub": "Auf GitHub ansehen",
