@@ -40,7 +40,8 @@ for (const [name, route] of [
       // The project headings on About can vary slightly with Linux font rasterization.
       ...(name === 'about' ? { maxDiffPixels: 200 } : {}),
       ...(name === 'projects' ? { maxDiffPixels: 300 } : {}),
-      ...(name === 'certifications' ? { maxDiffPixels: 25 } : {}),
+      // The shared header's icon edges can vary slightly across Linux runners.
+      ...(name === 'certifications' || name === 'contact' ? { maxDiffPixels: 64 } : {}),
     });
   });
 }
@@ -51,6 +52,8 @@ test('navigation region visual regression', async ({ page }) => {
   await page.getByRole('button', { name: 'Open menu' }).click();
   await expect(page.getByRole('navigation', { name: 'Menu', exact: true })).toHaveScreenshot('navigation.png', {
     animations: 'disabled',
+    // Cover minor differences in SVG antialiasing across Linux runners.
+    maxDiffPixels: 32,
   });
 });
 
