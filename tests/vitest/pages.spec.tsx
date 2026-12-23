@@ -305,7 +305,7 @@ describe('locale pages', () => {
     await user.selectOptions(filter, 'aws');
 
     const certification = screen.getAllByRole('button').find((button) =>
-      button.getAttribute('aria-label')?.includes(' — '),
+      button.getAttribute('aria-label')?.endsWith(', Amazon Web Services'),
     );
     expect(certification).toBeDefined();
     await user.click(certification!);

@@ -278,7 +278,7 @@
       "java": {
         "title": "個人のJava開発者",
         "period": "2023年12月〜現在",
-        "reach": "JavaでMinecraftのModを開発・保守しています。CurseForgeとModrinthで公開した自身のプロジェクトは累計120万ダウンロードを超えました。",
+        "reach": "JavaでMinecraftのModを開発・保守しています。CurseForgeとModrinthで公開した自身のプロジェクトは累計120万ダウンロードを超えました。 CurseForge LegendsのHigh Crafterバッジを獲得しています。",
         "engineering": "Forge API、Mixin、Gradleを使い、クライアントとサーバーの同期、バージョン互換性、ユーザー報告に基づく修正に取り組んでいます。",
         "collaboration": "CurseForgeで公開されている他者のプロジェクト「Jujutsu Kaisen GT」にも参加しました。"
       }
