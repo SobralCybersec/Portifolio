@@ -150,7 +150,7 @@ describe('coverage-heavy visual components', () => {
     rerender(<Hero />);
     expect(screen.getByText('1.2M+')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'cta.downloadCV' })).toHaveAttribute('href', '/cv/cven.pdf');
-    expect(screen.getByTestId('letter-glitch')).toBeInTheDocument();
+    expect(screen.queryByTestId('letter-glitch')).not.toBeInTheDocument();
   });
 
   test('covers loading messages, image selection, progress animation, completion, and demo restart', () => {

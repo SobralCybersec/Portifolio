@@ -11,10 +11,10 @@ describe('LivePreview', () => {
     global.fetch = jest.fn()
       .mockResolvedValueOnce({
         ok: true,
-        text: async () => '<img src="https://github.com/SobralCybersec/SobralCybersec/releases/download/2026-08-24.12-34-56.gif">',
+        json: async () => ({ readme: '<img src="https://github.com/SobralCybersec/SobralCybersec/releases/download/2026-08-24.12-34-56.gif">' }),
       })
       .mockResolvedValueOnce({ ok: false })
-      .mockResolvedValueOnce({ ok: true, text: async () => '<p>no gif</p>' });
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ readme: '<p>no gif</p>' }) });
     render(<LivePreview />);
     await waitFor(() => expect(screen.getByAltText('Live Coding Session')).toBeInTheDocument());
     expect(screen.getByText(/lastUpdated/)).toBeInTheDocument();
@@ -30,7 +30,7 @@ describe('LivePreview', () => {
     const first = render(<LivePreview />);
     first.unmount();
     await act(async () => {
-      resolveResponse?.({ ok: true, text: async () => '<p>cancelled</p>' });
+      resolveResponse?.({ ok: true, json: async () => ({ readme: '<p>cancelled</p>' }) });
     });
 
     let rejectResponse: ((reason?: unknown) => void) | undefined;

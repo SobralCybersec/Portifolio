@@ -1,110 +1,88 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Volume2, VolumeX } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import { useTranslations } from 'next-intl';
 import { useHydrated } from '@/hooks/browser/useHydrated';
 
-interface BackgroundMusicProps {
-  autoPlay?: boolean;
-}
+const preferenceKey = 'portfolioMusic';
 
-export function BackgroundMusic({ autoPlay = false }: BackgroundMusicProps = {}) {
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const { theme } = useTheme();
+const MusicContext = createContext<{
+  playing: boolean;
+  toggle: () => void;
+} | null>(null);
+
+export function BackgroundMusic({ children }: { children?: ReactNode }) {
+  const { resolvedTheme, theme } = useTheme();
   const mounted = useHydrated();
-  const [canPlay, setCanPlay] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const enabled = useRef<boolean>(false);
+  const [playing, setPlaying] = useState(false);
+  const track = mounted && (resolvedTheme ?? theme) === 'light' ? '/sounds/sound2.mp3' : '/sounds/sound.mp3';
 
   useEffect(() => {
-    if (!mounted) return;
-    // Check if boot animation has completed - using callback to avoid sync setState
-    const checkBootComplete = () => {
-      const bootComplete = localStorage.getItem('bootComplete') === 'true';
-      setCanPlay(bootComplete);
-    };
-    
-    // Defer setState to next tick
-    const timer = setTimeout(checkBootComplete, 0);
-
-    // Listen for boot completion event
-    const handleBootComplete = () => {
-      setCanPlay(true);
-    };
-    window.addEventListener('bootComplete', handleBootComplete);
-
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('bootComplete', handleBootComplete);
-    };
-  }, [mounted]);
+    try {
+      enabled.current = localStorage.getItem(preferenceKey) === 'on';
+    } catch {
+      // The player still works when browser storage is disabled.
+    }
+  }, []);
 
   useEffect(() => {
-    if (!mounted || !canPlay) return;
-    
     const audio = audioRef.current;
-    if (!audio) return;
-
-    const wasPlaying = !audio.paused;
-
-    // Stop current music
-    audio.pause();
-    audio.currentTime = 0;
-
-    // Load new music based on theme
-    const soundFile = theme === 'dark' ? '/sounds/sound.mp3' : '/sounds/sound2.mp3';
-    audio.src = soundFile;
+    if (!mounted || !audio) return;
     audio.volume = 0.35;
-    audio.load();
+    if (enabled.current) void audio.play().catch(() => setPlaying(false));
+  }, [mounted, track]);
 
-    // Play new music if old one was playing
-    if (wasPlaying) {
-      audio.play().catch(() => {});
-    }
-  }, [theme, mounted, canPlay]);
-
-  useEffect(() => {
-    if (!mounted || !canPlay) return;
-    
+  const toggle = () => {
     const audio = audioRef.current;
     if (!audio) return;
-
-    if (autoPlay) {
-      const playAudio = async () => {
-        try {
-          audio.volume = 0.35;
-          await audio.play();
-          setIsPlaying(true);
-        } catch {}
-      };
-      playAudio();
-    } else {
-      const playAudio = async () => {
-        try {
-          audio.volume = 0.35;
-          await audio.play();
-          setIsPlaying(true);
-        } catch {}
-        document.removeEventListener('click', playAudio);
-      };
-
-      const timer = setTimeout(() => {
-        document.addEventListener('click', playAudio);
-      }, 2000);
-
-      return () => {
-        clearTimeout(timer);
-        document.removeEventListener('click', playAudio);
-      };
+    enabled.current = audio.paused;
+    try {
+      localStorage.setItem(preferenceKey, enabled.current ? 'on' : 'off');
+    } catch {
+      // Keep the preference for this visit.
     }
-  }, [autoPlay, mounted, canPlay]);
-
-  if (!mounted || !canPlay) return null;
-
-  const soundFile = theme === 'dark' ? '/sounds/sound.mp3' : '/sounds/sound2.mp3';
+    if (enabled.current) {
+      void audio.play().catch(() => setPlaying(false));
+    } else {
+      audio.pause();
+    }
+  };
 
   return (
-    <audio ref={audioRef} loop preload="none">
-      <source src={soundFile} type="audio/mpeg" />
-    </audio>
+    <MusicContext.Provider value={{ playing, toggle }}>
+      {children}
+      <audio
+        ref={audioRef}
+        src={track}
+        loop
+        preload="none"
+        onPlaying={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onError={() => setPlaying(false)}
+      />
+    </MusicContext.Provider>
+  );
+}
+
+export function MusicToggle({ className }: { className?: string }) {
+  const t = useTranslations('nav');
+  const music = useContext(MusicContext);
+  if (!music) return null;
+  const label = t('music');
+  return (
+    <button
+      type="button"
+      className={className}
+      aria-label={label}
+      title={label}
+      aria-pressed={music.playing}
+      onClick={music.toggle}
+    >
+      {music.playing ? <Volume2 size={18} aria-hidden="true" /> : <VolumeX size={18} aria-hidden="true" />}
+    </button>
   );
 }

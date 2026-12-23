@@ -57,14 +57,14 @@ test('renders the translated stack ticker', () => {
 
 test('covers live preview loading, success, timestamp, refresh, and error retry', async () => {
   const successText = '<img src="https://github.com/SobralCybersec/SobralCybersec/releases/download/2026-01-02.03-04-05/demo.gif">';
-  global.fetch = jest.fn().mockResolvedValue({ ok: true, text: async () => successText });
+  global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ readme: successText }) });
   render(<LivePreview />);
   await waitFor(() => expect(screen.getByAltText('Live Coding Session')).toBeInTheDocument());
   expect(screen.getByText(/2026:01:02 03:04:05/)).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Refresh' }));
   await waitFor(() => expect(global.fetch).toHaveBeenCalledTimes(2));
 
-  global.fetch = jest.fn().mockResolvedValue({ ok: false, text: async () => '' });
+  global.fetch = jest.fn().mockResolvedValue({ ok: false, json: async () => ({ readme: '' }) });
   render(<LivePreview />);
   await waitFor(() => expect(screen.getByText('Failed to fetch README')).toBeInTheDocument());
   fireEvent.click(screen.getByRole('button', { name: 'tryAgain' }));

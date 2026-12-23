@@ -2,6 +2,7 @@ import '../globals.css';
 import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import AmbientBackground from '@/components/effects/AmbientBackground';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -12,7 +13,6 @@ import { BackgroundMusic } from '@/components/media/BackgroundMusic';
 import { Analytics } from '@vercel/analytics/react';
 import { OPEN_GRAPH_LOCALES, OG_IMAGE, PERSON_JSONLD, SITE_NAME, SITE_URL } from '@/lib/seo/seo';
 import { PageTransitionProvider } from '@/components/layout/PageTransition';
-import MatrixBackground from '@/components/effects/MatrixBackground';
 
 const geistSans = localFont({
   src: [
@@ -176,11 +176,12 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
             <DynamicFavicon />
-            <BackgroundMusic autoPlay />
-            <PageTransitionProvider>
-              <MatrixBackground />
-              {children}
-            </PageTransitionProvider>
+            <AmbientBackground />
+            <BackgroundMusic>
+              <PageTransitionProvider>
+                {children}
+              </PageTransitionProvider>
+            </BackgroundMusic>
             {process.env.VERCEL === '1' && <Analytics />}
           </ThemeProvider>
         </NextIntlClientProvider>

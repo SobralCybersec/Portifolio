@@ -69,7 +69,7 @@ test('records navigation and scrolling through primary pages', async ({ page }) 
 
   await gotoReady(page, '/en');
   await waitForPageEntry(page);
-  await hoverElement(page, page.locator('nav').first());
+  await hoverElement(page, page.getByRole('button', { name: 'Open menu' }));
   await hoverElement(page, page.locator('.hero-image-frame'));
   await hoverElement(page, page.locator('.hero-highlights .hero-highlight-item'));
   await hoverElement(page, page.locator('.hero-stats-grid .hero-stat-card'));
@@ -78,14 +78,16 @@ test('records navigation and scrolling through primary pages', async ({ page }) 
   await scrollThroughPage(page);
 
   for (const destination of navigationJourney) {
-    const navigationLink = page.getByRole('link', { name: destination.label, exact: true }).first();
+    await page.getByRole('button', { name: 'Open menu' }).click();
+    const navigationLink = page.getByRole('navigation', { name: 'Menu', exact: true })
+      .getByRole('link', { name: destination.label, exact: true });
     await navigationLink.hover();
     await page.waitForTimeout(350);
     await navigationLink.click();
     await expect(page).toHaveURL(new RegExp(`${destination.path}$`));
     await expect(page.locator('main')).toBeVisible();
     await waitForPageEntry(page);
-    await hoverElement(page, page.locator('nav').first());
+    await hoverElement(page, page.getByRole('button', { name: 'Open menu' }));
 
     if (destination.path === '/en/about') {
       await hoverElement(page, page.locator('main header').first());

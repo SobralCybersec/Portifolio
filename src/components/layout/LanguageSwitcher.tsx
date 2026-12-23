@@ -2,22 +2,22 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter, usePathname } from 'next/navigation';
-import { Globe } from 'lucide-react';
+import Image from 'next/image';
 import { useState, useRef, useEffect } from 'react';
 import { useHydrated } from '@/hooks/browser/useHydrated';
 import { usePageTransition } from './PageTransition';
 
 const languages = [
-  { code: 'en', name: 'English', flag: '🇺🇸' },
-  { code: 'es', name: 'Español', flag: '🇪🇸' },
-  { code: 'pt', name: 'Português', flag: '🇧🇷' },
-  { code: 'fr', name: 'Français', flag: '🇫🇷' },
-  { code: 'de', name: 'Deutsch', flag: '🇩🇪' },
-  { code: 'ja', name: '日本語', flag: '🇯🇵' },
-  { code: 'zh', name: '中文', flag: '🇨🇳' },
+  { code: 'en', name: 'English', flag: 'us' },
+  { code: 'es', name: 'Español', flag: 'es' },
+  { code: 'pt', name: 'Português', flag: 'br' },
+  { code: 'fr', name: 'Français', flag: 'fr' },
+  { code: 'de', name: 'Deutsch', flag: 'de' },
+  { code: 'ja', name: '日本語', flag: 'jp' },
+  { code: 'zh', name: '中文', flag: 'cn' },
 ];
 
-export default function LanguageSwitcher() {
+export default function LanguageSwitcher({ inline = false }: { inline?: boolean } = {}) {
   const locale = useLocale();
   const router = useRouter();
   const pageTransition = usePageTransition();
@@ -63,25 +63,29 @@ export default function LanguageSwitcher() {
   return (
     <div className="relative" ref={dropdownRef}>
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
         className="nav-icon-button"
         style={{ width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', border: `1px solid ${primary}40`, background: isDark ? 'rgba(4,8,16,0.6)' : 'rgba(255,255,255,0.6)', borderRadius: '10px', cursor: 'pointer', transition: 'all .18s' }}
         aria-label={t('selectLanguage')}
+        aria-expanded={isOpen}
       >
-        <Globe style={{ width: '15px', height: '15px', color: isDark ? '#8fa5bf' : '#5a6b7f' }} />
+        <Image src={`/images/flags/${currentLanguage.flag}.webp`} alt="" width={22} height={16} unoptimized />
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-48 bg-[var(--bg-card)] border border-[var(--border)] rounded-lg shadow-lg z-50">
+        <div className={`${inline ? 'mt-2 max-w-full' : 'absolute right-0 mt-2 w-48 shadow-lg z-50'} bg-[var(--bg-card)] border border-[var(--border)] rounded-lg`}>
           {languages.map((lang) => (
             <button
               key={lang.code}
+              type="button"
+              aria-current={lang.code === locale ? 'true' : undefined}
               onClick={() => handleLanguageChange(lang.code)}
-              className={`w-full flex items-center gap-3 px-4 py-2 text-left hover:bg-[var(--theme-primary)]/10 transition-colors first:rounded-t-lg last:rounded-b-lg ${
+              className={`w-full flex items-center gap-2 px-2 py-2 text-left hover:bg-[var(--theme-primary)]/10 transition-colors first:rounded-t-lg last:rounded-b-lg ${
                 lang.code === locale ? 'bg-[var(--theme-primary)]/20' : ''
               }`}
             >
-              <span className="text-xl">{lang.flag}</span>
+              <Image src={`/images/flags/${lang.flag}.webp`} alt="" width={20} height={14} className="shrink-0" unoptimized />
               <span className="text-sm font-medium text-[var(--text-primary)]">{lang.name}</span>
             </button>
           ))}

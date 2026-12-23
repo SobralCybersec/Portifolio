@@ -74,7 +74,12 @@ test.describe('mobile menu', () => {
     });
 
     await expect(projectsLink).toBeVisible();
+    await projectsLink.focus();
+    await page.keyboard.press('Escape');
+    await expect(openMenu).toBeFocused();
+    await expect(openMenu).toHaveAttribute('aria-expanded', 'false');
 
+    await openMenu.click();
     await projectsLink.click();
 
     await expect(page).toHaveURL(/\/en\/projects\/?$/);
@@ -129,4 +134,41 @@ test('project search filters visible cards', async ({ page }) => {
       exact: true,
     }),
   ).toHaveCount(0);
+});
+test('shows the theme mascot and flags in the compact navigation', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  await gotoReady(page, '/en');
+
+  const mascot = page.locator('header a span[aria-hidden="true"]');
+  await expect(mascot).toHaveCSS('background-image', /igris-64\.webp/);
+
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.getByRole('button', { name: 'Toggle theme' }).click();
+  await expect(mascot).toHaveCSS('background-image', /beru-64\.webp/);
+
+  const language = page.getByRole('button', { name: 'Select language' });
+  await expect(language.locator('img')).toHaveAttribute('src', '/images/flags/us.webp');
+  await language.click();
+  const portuguese = page.getByRole('button', { name: 'Português' });
+  await expect(portuguese.locator('img')).toHaveAttribute('src', '/images/flags/br.webp');
+  await expectNoHorizontalOverflow(page);
+  await portuguese.click();
+  await expect(page).toHaveURL(/\/pt\/?$/);
+});
+
+test('loads themed menu artwork only while open and respects reduced motion', async ({ page }) => {
+  await gotoReady(page, '/en');
+  const backdrop = page.locator('[data-menu-backdrop]');
+  const gif = () => backdrop.evaluate(el => getComputedStyle(el, '::before').backgroundImage);
+  await expect(backdrop).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect.poll(gif).toContain('menu-shadow.gif');
+  await page.getByRole('button', { name: 'Toggle theme' }).click();
+  await expect.poll(gif).toContain('menu-awakened.gif');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(gif).toBe('none');
+  await page.getByRole('button', { name: 'Close menu' }).click();
+  await expect(backdrop).toHaveCount(0);
 });

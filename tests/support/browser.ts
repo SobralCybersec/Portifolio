@@ -38,6 +38,8 @@ export const fixtureRepos = [
   },
 ] as const;
 
+const sessionGifUrl = 'https://github.com/SobralCybersec/SobralCybersec/releases/download/test/session.gif';
+
 interface StableMocksOptions {
   reducedMotion?: boolean;
 }
@@ -120,13 +122,13 @@ export async function installStableApiMocks(
     reducedMotion = false,
   }: StableMocksOptions = {},
 ) {
+  await page.addInitScript(() => {
+    if (window.self === window.top) sessionStorage.setItem('portfolioIntroSeen', 'true');
+  });
+
   await page.emulateMedia({
     colorScheme: 'dark',
     reducedMotion: reducedMotion ? 'reduce' : 'no-preference',
-  });
-
-  await page.addInitScript(() => {
-    localStorage.removeItem('bootComplete');
   });
 
   await page.route('**/api/**', async (route) => {
@@ -137,6 +139,14 @@ export async function installStableApiMocks(
     switch (url.pathname) {
       case '/api/github/repos':
         body = fixtureRepos;
+        break;
+
+      case '/api/github/repos/SobralCybersec/SobralCybersec/readme':
+        body = { readme: `<img alt="Live Coding Session" src="${sessionGifUrl}">` };
+        break;
+
+      case '/api/github/contributions':
+        body = { total: 2400 };
         break;
 
       case '/api/github/stats':
@@ -181,6 +191,11 @@ export async function installStableApiMocks(
       body: JSON.stringify(body),
     });
   });
+
+  await page.route(sessionGifUrl, (route) => route.fulfill({
+    contentType: 'image/gif',
+    body: Buffer.from('R0lGODlhAQABAIABAP///wAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', 'base64'),
+  }));
 
   await page.route('**/_next/static/css/**', async (route) => {
     const response = await route.fetch();
@@ -232,21 +247,14 @@ export async function gotoReady(
     content: 'nextjs-portal, [data-nextjs-toast], [data-nextjs-dialog-overlay] { display: none !important; }',
   });
 
-  /* The homepage has a client-side boot screen before <main> is mounted. */
-  if (path === '/en') {
-    await expect(page.getByRole('status')).toHaveCount(0, {
-      timeout: 10_000,
-    });
-  }
-
   const main = page.locator('main');
 
   await expect(main).toBeAttached();
   await expect(main).toBeVisible();
 
   if (path === '/en') {
-    await expect(page.locator('.hero-eyebrow [data-typewriter-output]')).toHaveText(en.hero.title);
-    await expect(page.locator('.hero-description [data-typewriter-output]')).toHaveText(en.hero.description);
+    await expect(page.locator('.hero-eyebrow')).toHaveText(en.hero.title);
+    await expect(page.locator('.hero-description')).toHaveText(en.hero.description);
   }
 
   await page.evaluate(async () => {
@@ -399,8 +407,12 @@ export async function stabilizeVisualLayers(page: Page) {
         scroll-behavior: auto !important;
       }
 
-      canvas {
+      canvas, .ambient-background__hexagons {
         visibility: hidden !important;
+      }
+
+      [data-menu-backdrop]::before {
+        background-image: none !important;
       }
 
       *,

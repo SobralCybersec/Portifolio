@@ -2,6 +2,7 @@
 
 import { useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
+import { isResourceConstrained } from '@/hooks/browser/useEnhancedEffects';
 import { usePathname, useRouter } from 'next/navigation';
 import type { ActiveTransition, TransitionEffect, TransitionName } from './page-transition-config';
 import { TRANSITION_TIMINGS } from './page-transition-config';
@@ -262,7 +263,9 @@ export function PageTransitionProvider({
         marqueeSeed: number,
       ) => {
         if (
-          prefersReducedMotion()
+          prefersReducedMotion() ||
+          window.matchMedia?.('(pointer: coarse)').matches ||
+          isResourceConstrained()
         ) {
           finish();
           return;
@@ -390,7 +393,9 @@ export function PageTransitionProvider({
           );
 
         if (
-          prefersReducedMotion()
+          prefersReducedMotion() ||
+          window.matchMedia?.('(pointer: coarse)').matches ||
+          isResourceConstrained()
         ) {
           if (options.commit) {
             options.commit();

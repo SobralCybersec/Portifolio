@@ -115,33 +115,24 @@ test('covers project card pointer interaction', () => {
   fireEvent.mouseLeave(card);
 });
 
-test('covers boot overlay reveal, reduced-motion completion, and cleanup', () => {
-  const onComplete = jest.fn();
-  Object.defineProperty(window, 'Audio', {
-    configurable: true,
-    value: jest.fn(() => ({ volume: 0, play: jest.fn(() => Promise.resolve()), pause: jest.fn(), src: '' })),
-  });
-  jest.useFakeTimers();
-  const { unmount } = render(<SoloLevelingBoot onComplete={onComplete} />);
-  expect(screen.getByRole('status')).toBeInTheDocument();
-  act(() => jest.advanceTimersByTime(1300));
-  act(() => jest.advanceTimersByTime(1300));
-  expect(onComplete).toHaveBeenCalled();
-  unmount();
-});
-
-test('covers reduced-motion boot, light palette, and typewriter timer', () => {
-  const framer = jest.requireMock('framer-motion') as { useReducedMotion: jest.Mock };
-  const themes = jest.requireMock('next-themes') as { useTheme: jest.Mock };
-  jest.spyOn(framer, 'useReducedMotion').mockReturnValue(true);
-  jest.spyOn(themes, 'useTheme').mockReturnValue({ resolvedTheme: 'light', theme: 'light', setTheme: jest.fn() });
+test('completes the intro automatically', () => {
   jest.useFakeTimers();
   const onComplete = jest.fn();
   render(<SoloLevelingBoot onComplete={onComplete} />);
-  act(() => jest.advanceTimersByTime(0));
-  act(() => jest.advanceTimersByTime(700));
-  expect(onComplete).toHaveBeenCalled();
-  jest.useRealTimers();
+  expect(screen.getByRole('status')).toBeVisible();
+  act(() => jest.advanceTimersByTime(2400));
+  expect(onComplete).toHaveBeenCalledTimes(1);
+});
+
+test('lets the visitor skip the intro and cancels its timer when unmounted', () => {
+  jest.useFakeTimers();
+  const onComplete = jest.fn();
+  const { unmount } = render(<SoloLevelingBoot onComplete={onComplete} />);
+  fireEvent.click(screen.getByRole('button'));
+  expect(onComplete).toHaveBeenCalledTimes(1);
+  unmount();
+  act(() => jest.advanceTimersByTime(2400));
+  expect(onComplete).toHaveBeenCalledTimes(1);
 });
 
 test('covers ChatRoom signed-out and signed-in message flows', async () => {

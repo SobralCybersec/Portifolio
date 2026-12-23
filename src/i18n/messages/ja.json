@@ -1,5 +1,6 @@
 {
   "nav": {
+    "music": "音楽",
     "home": "ホーム",
     "about": "について",
     "projects": "プロジェクト",
@@ -8,6 +9,7 @@
     "chat": "チャット",
     "contact": "お問い合わせ",
     "github": "GITHUB",
+    "menu": "メニュー",
     "openMenu": "メニューを開く",
     "closeMenu": "メニューを閉じる",
     "selectLanguage": "言語を選択",
@@ -31,7 +33,8 @@
     },
     "stats": {
       "downloads": "自身のModのダウンロード数",
-      "reports": "更新したPower BIレポート",
+      "githubContributions": "GitHubへの貢献（過去12か月）",
+      "githubUnavailable": "貢献数を取得できません",
       "since": "Java開発を始めた年"
     },
     "ticker": "C# • ASP.NET MVC • SQL SERVER • POWER BI • JAVA • SPRING BOOT • RUST • TYPESCRIPT",
@@ -209,6 +212,7 @@
   "liveCoding": {
     "title": "ライブコーディング",
     "description": "開発ワークフローのライブコーディング。",
+    "mediaError": "セッション画像を読み込めませんでした。",
     "loading": "最新のセッションを読み込み中...",
     "lastUpdated": "最終更新",
     "viewOnGithub": "GitHubで見る",
@@ -289,7 +293,10 @@
       "viewAll": "全プロジェクトを見る",
       "hireMeOps": "求人をローカルに集約して重複を除き、新着の情報をリアルタイムで表示するデスクトップアプリ。",
       "rustProxyHub": "OpenAI・Anthropic互換API、モデルのルーティング、SSEストリーミングを備えたRust製のローカルゲートウェイ。",
-      "crmRiskManager": "リスク分析、可視化、Excelレポートを備えたCRM。Spring Boot、FastAPI、PostgreSQL、Redisを使用しています。"
+      "crmRiskManager": "リスク分析、可視化、Excelレポートを備えたCRM。Spring Boot、FastAPI、PostgreSQL、Redisを使用しています。",
+      "portfolio": "MDXブログ、テーマ切り替え、GitHub連携を備えた7言語対応のポートフォリオ。",
+      "urlShortener": "Redisキャッシュ、クリック数の集計、認証付きの統計画面を備えたURL短縮サービス。",
+      "qrGenerator": "URLからQRコードを生成し、画像をAmazon S3に保存するREST API。"
     }
   }
 ,
@@ -341,6 +348,7 @@
     "learnMore": "詳しく見る"
   },
   "boot": {
+    "skip": "イントロをスキップ",
     "authLine": "アクセス :: 許可",
     "statusAria": "シャドウモナーク認証シーケンス",
     "authorization": "プレイヤー認証",

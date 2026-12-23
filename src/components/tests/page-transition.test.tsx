@@ -40,6 +40,10 @@ function OutsideConsumer() {
   return <button type="button" onClick={() => navigate('/about')}>{String(isTransitioning)}</button>;
 }
 
+beforeEach(() => {
+  jest.spyOn(window.navigator, 'hardwareConcurrency', 'get').mockReturnValue(8);
+});
+
 afterEach(() => {
   jest.restoreAllMocks();
   jest.useRealTimers();
@@ -192,6 +196,16 @@ describe('PageTransitionProvider', () => {
     expect(mockRouter.replace).toHaveBeenCalledWith('/about');
     expect(document.querySelector('.portfolio-transition')).not.toBeInTheDocument();
     Object.assign(window, { matchMedia: originalMatchMedia });
+  });
+
+  test('navigates directly when the browser reports four logical cores', () => {
+    jest.spyOn(window.navigator, 'hardwareConcurrency', 'get').mockReturnValue(4);
+    render(<PageTransitionProvider><Consumer /></PageTransitionProvider>);
+
+    fireEvent.click(screen.getByRole('button', { name: 'go about' }));
+    expect(mockRouter.push).toHaveBeenCalledWith('/about');
+    expect(screen.getByTestId('transitioning')).toHaveTextContent('false');
+    expect(document.querySelector('.portfolio-transition')).not.toBeInTheDocument();
   });
 
   test('captures internal links, skips modified/download/external links, and cleans failed navigation', () => {

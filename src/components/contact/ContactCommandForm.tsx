@@ -5,6 +5,7 @@ import { ArrowUpRight, CheckCircle2, Clock3, Mail, Send } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, PointerEvent } from 'react';
+import { useEnhancedEffects } from '@/hooks/browser/useEnhancedEffects';
 import MagneticButton from '@/components/ui/MagneticButton';
 import ClickSpark from './ClickSpark';
 
@@ -59,6 +60,7 @@ export default function ContactCommandForm({
   accentColor = '#a855f7',
   copy,
 }: ContactCommandFormProps) {
+  const enhancedEffects = useEnhancedEffects();
   const rootRef = useRef<HTMLElement>(null);
   const shellRef = useRef<HTMLDivElement>(null);
   const [form, setForm] = useState<FormState>(initialForm);
@@ -82,7 +84,7 @@ export default function ContactCommandForm({
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (!root || !enhancedEffects) return;
 
     const context = gsap.context(() => {
       gsap.timeline({ defaults: { ease: 'power3.out' } })
@@ -92,7 +94,7 @@ export default function ContactCommandForm({
     }, root);
 
     return () => context.revert();
-  }, []);
+  }, [enhancedEffects]);
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'touch' || !shellRef.current) return;
@@ -125,7 +127,7 @@ export default function ContactCommandForm({
       <div
         ref={shellRef}
         data-contact-shell
-        onPointerMove={handlePointerMove}
+        onPointerMove={enhancedEffects ? handlePointerMove : undefined}
         className="group relative overflow-hidden border border-[var(--border)] bg-[var(--bg-card)]/[0.82] p-5 shadow-[0_30px_100px_rgba(0,0,0,0.2)] [background-image:radial-gradient(440px_circle_at_var(--contact-x,50%)_var(--contact-y,50%),rgba(168,85,247,0.13),transparent_72%)] sm:p-8 md:p-10"
         style={{ perspective: '1100px' }}
       >
@@ -141,7 +143,7 @@ export default function ContactCommandForm({
             <Mail className="mt-1 hidden h-7 w-7 shrink-0 text-[var(--theme-primary)] sm:block" aria-hidden="true" />
           </div>
 
-          <ClickSpark sparkColor={accentColor} sparkRadius={22} sparkSize={8}>
+          <ClickSpark enabled={enhancedEffects} sparkColor={accentColor} sparkRadius={22} sparkSize={8}>
             <div className="space-y-7">
               {([
                 ['name', labels.identity, labels.namePlaceholder, 'text'] as const,
