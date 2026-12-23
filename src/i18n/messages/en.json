@@ -356,16 +356,16 @@
       "title": "Professional experience",
       "sh": {
         "title": "Full-Stack Development & Data Intern",
-        "period": "Sep 2026 – Present",
+        "period": "Sep 2026 to Present",
         "erp": "I build and maintain features for the SICLO ERP with C#, ASP.NET MVC 5, Entity Framework 6, DevExpress, and React. I have also worked with .NET 9 APIs.",
         "checks": "I added equipment quantity checks to delivery requests and increased test coverage for incomplete addresses from 3 to 5 scenarios.",
         "data": "I built logistics reports with up to 8 conditional filters in SQL Server, updated 3 Power BI reports with DAX, and reconciled data with Python and Pandas."
       },
       "java": {
         "title": "Independent Java Developer",
-        "period": "Dec 2023 – Present",
-        "reach": "I build and maintain Java mods for Minecraft. Projects I published on CurseForge and Modrinth have surpassed 1.2 million downloads.",
-        "engineering": "I work with Forge APIs, Mixin, Gradle, client–server synchronization, version compatibility, and fixes based on community reports.",
+        "period": "Dec 2023 to Present",
+        "reach": "I build and maintain Java mods for Minecraft. Projects I published on CurseForge and Modrinth have surpassed 1.2 million downloads. I received the High Crafter badge from CurseForge Legends.",
+        "engineering": "I work with Forge APIs, Mixin, Gradle, client-server synchronization, version compatibility, and fixes based on community reports.",
         "collaboration": "I also contributed to Jujutsu Kaisen GT, a third-party project published on CurseForge."
       }
     },
