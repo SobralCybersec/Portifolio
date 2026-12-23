@@ -143,7 +143,7 @@ describe('coverage-heavy visual components', () => {
     expect(screen.getByText('2023')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'cta.viewExperience' })).toHaveAttribute('href', '/about#experience');
     expect(screen.getByRole('link', { name: 'cta.downloadCV' })).toHaveAttribute('href', '/cv/cv.pdf');
-    expect(screen.getByAltText('Matheus Sobral — Developer')).toHaveAttribute('src', '/images/JinWoo-BackFacing3-288.avif');
+    expect(screen.getByAltText('Matheus Sobral | Developer')).toHaveAttribute('src', '/images/JinWoo-BackFacing3-288.avif');
 
     jest.spyOn(themes, 'useTheme').mockReturnValue({ theme: 'dark' });
     jest.spyOn(intl, 'useLocale').mockReturnValue('en');

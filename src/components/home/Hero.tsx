@@ -161,7 +161,7 @@ export default function Hero({ animateSection }: HeroProps) {
                 </div>
                 <Image
                   src={theme === 'light' ? '/images/JinWoo-BackFacing3-288.avif' : '/images/JinWoo-render-288.avif'}
-                  alt="Matheus Sobral — Developer"
+                  alt="Matheus Sobral | Developer"
                   fill
                   className="hero-img"
                   fetchPriority="high"

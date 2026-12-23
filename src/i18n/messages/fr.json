@@ -360,15 +360,15 @@
       "title": "Expérience professionnelle",
       "sh": {
         "title": "Stagiaire en développement full stack et data",
-        "period": "Sept. 2026 – aujourd’hui",
+        "period": "Sept. 2026 à aujourd’hui",
         "erp": "Je développe et maintiens des fonctionnalités du progiciel SICLO avec C#, ASP.NET MVC 5, Entity Framework 6, DevExpress et React. J’ai également travaillé sur des API .NET 9.",
         "checks": "J’ai ajouté des contrôles de quantité d’équipements pour les demandes de livraison et fait passer de 3 à 5 les scénarios de test des adresses incomplètes.",
         "data": "J’ai créé des rapports logistiques avec jusqu’à 8 filtres conditionnels dans SQL Server, actualisé 3 rapports Power BI avec DAX et rapproché des données avec Python et Pandas."
       },
       "java": {
         "title": "Développeur Java indépendant",
-        "period": "Déc. 2023 – aujourd’hui",
-        "reach": "Je développe et maintiens des mods Minecraft en Java. Mes projets publiés sur CurseForge et Modrinth ont dépassé 1,2 million de téléchargements.",
+        "period": "Déc. 2023 à aujourd’hui",
+        "reach": "Je développe et maintiens des mods Minecraft en Java. Mes projets publiés sur CurseForge et Modrinth ont dépassé 1,2 million de téléchargements. Mon profil affiche le badge High Crafter du programme CurseForge Legends.",
         "engineering": "Je travaille avec les API Forge, Mixin et Gradle, et je gère la synchronisation client-serveur, la compatibilité entre versions et les correctifs signalés par la communauté.",
         "collaboration": "J’ai également contribué à Jujutsu Kaisen GT, un projet tiers publié sur CurseForge."
       }

@@ -80,6 +80,7 @@
 
 .panel {
   position: absolute;
+  isolation: isolate;
   inset: calc(100% + 8px) 0 auto auto;
   width: min(25rem, calc(100vw - 24px));
   max-height: calc(100vh - 76px);
@@ -91,6 +92,35 @@
   background: var(--bg-card);
   color: var(--text-primary);
   box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--theme-primary) 20%, transparent), transparent 78%);
+}
+
+.backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+  opacity: .34;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop::before {
+    background-image: url('/images/gifs/menu-shadow.gif');
+  }
+
+  :global(.light) .backdrop::before {
+    background-image: url('/images/gifs/menu-awakened.gif');
+    opacity: .24;
+  }
 }
 
 .links {
@@ -109,8 +139,9 @@
   justify-content: space-between;
   gap: 6px;
   padding: 8px;
-  border: 1px solid transparent;
+  border: 1px solid color-mix(in srgb, var(--theme-primary) 16%, transparent);
   border-radius: 8px;
+  background: color-mix(in srgb, var(--bg-card) 60%, transparent);
   color: inherit;
   font-weight: 700;
   font-family: var(--font-solo-heading);

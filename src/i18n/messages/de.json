@@ -274,15 +274,15 @@
       "title": "Berufserfahrung",
       "sh": {
         "title": "Praktikant für Full-Stack-Entwicklung und Daten",
-        "period": "Sept. 2026 – heute",
+        "period": "Sept. 2026 bis heute",
         "erp": "Ich entwickle und pflege Funktionen im SICLO-ERP mit C#, ASP.NET MVC 5, Entity Framework 6, DevExpress und React. Außerdem habe ich mit .NET-9-APIs gearbeitet.",
         "checks": "Ich habe Mengenprüfungen für Geräte in Lieferanfragen umgesetzt und die Tests für unvollständige Adressen von 3 auf 5 Szenarien erweitert.",
         "data": "Ich habe Logistikberichte mit bis zu 8 bedingten Filtern in SQL Server erstellt, 3 Power-BI-Berichte mit DAX aktualisiert und Daten mit Python und Pandas abgeglichen."
       },
       "java": {
         "title": "Unabhängiger Java-Entwickler",
-        "period": "Dez. 2023 – heute",
-        "reach": "Ich entwickle und betreue Minecraft-Mods in Java. Meine Projekte auf CurseForge und Modrinth wurden mehr als 1,2 Millionen Mal heruntergeladen.",
+        "period": "Dez. 2023 bis heute",
+        "reach": "Ich entwickle und betreue Minecraft-Mods in Java. Meine Projekte auf CurseForge und Modrinth wurden mehr als 1,2 Millionen Mal heruntergeladen. Mein Profil trägt das High Crafter-Abzeichen von CurseForge Legends.",
         "engineering": "Ich arbeite mit Forge-APIs, Mixin, Gradle und Client-Server-Synchronisierung, pflege die Kompatibilität und behebe von der Community gemeldete Fehler.",
         "collaboration": "Ich habe auch zu Jujutsu Kaisen GT beigetragen, einem Drittprojekt auf CurseForge."
       }

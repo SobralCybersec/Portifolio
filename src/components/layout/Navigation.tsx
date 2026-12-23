@@ -83,6 +83,7 @@ export default function Navigation() {
           <nav id={id} aria-label={t('menu')} className={styles.panel} hidden={!open}>
             {open && (
               <>
+                <div className={styles.backdrop} data-menu-backdrop aria-hidden="true" />
                 <ul className={styles.links}>
                   {destinations.map(([href, label]) => (
                     <li key={href}>

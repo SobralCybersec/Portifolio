@@ -411,6 +411,10 @@ export async function stabilizeVisualLayers(page: Page) {
         visibility: hidden !important;
       }
 
+      [data-menu-backdrop]::before {
+        background-image: none !important;
+      }
+
       *,
       *::before,
       *::after {

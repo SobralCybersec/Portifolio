@@ -61,7 +61,7 @@ function CertificationCard({
         type="button"
         className="cert-card-hit"
         onClick={onSelect}
-        aria-label={`${cert.name} — ${cert.issuer}`}
+        aria-label={`${cert.name}, ${cert.issuer}`}
       >
         <span className="cert-card-line cert-card-line-top" aria-hidden="true" />
         <span className="cert-card-line cert-card-line-side" aria-hidden="true" />

@@ -155,3 +155,20 @@ test('shows the theme mascot and flags in the compact navigation', async ({ page
   await portuguese.click();
   await expect(page).toHaveURL(/\/pt\/?$/);
 });
+
+test('loads themed menu artwork only while open and respects reduced motion', async ({ page }) => {
+  await gotoReady(page, '/en');
+  const backdrop = page.locator('[data-menu-backdrop]');
+  const gif = () => backdrop.evaluate(el => getComputedStyle(el, '::before').backgroundImage);
+  await expect(backdrop).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect.poll(gif).toContain('menu-shadow.gif');
+  await page.getByRole('button', { name: 'Toggle theme' }).click();
+  await expect.poll(gif).toContain('menu-awakened.gif');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(gif).toBe('none');
+  await page.getByRole('button', { name: 'Close menu' }).click();
+  await expect(backdrop).toHaveCount(0);
+});

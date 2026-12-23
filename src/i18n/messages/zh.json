@@ -282,7 +282,7 @@
       "java": {
         "title": "独立 Java 开发者",
         "period": "2023 年 12 月至今",
-        "reach": "我用 Java 开发并维护 Minecraft 模组。我在 CurseForge 和 Modrinth 发布的项目累计下载量已超过 120 万次。",
+        "reach": "我用 Java 开发并维护 Minecraft 模组。我在 CurseForge 和 Modrinth 发布的项目累计下载量已超过 120 万次。 我的个人资料已获得 CurseForge Legends 的 High Crafter 徽章。",
         "engineering": "我使用 Forge API、Mixin 和 Gradle，处理客户端与服务器同步、版本兼容以及社区反馈的缺陷。",
         "collaboration": "我也为 CurseForge 上的第三方项目 Jujutsu Kaisen GT 做过贡献。"
       }
